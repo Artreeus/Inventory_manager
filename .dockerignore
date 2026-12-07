@@ -1,0 +1,13 @@
+.git
+.next
+.env*
+.aws
+.agents
+.codex
+node_modules
+storage
+test-results
+playwright-report
+coverage
+*.log
+*.tsbuildinfo
