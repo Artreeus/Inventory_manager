@@ -1,0 +1,492 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  Bell,
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  CircleHelp,
+  ExternalLink,
+  LogOut,
+  Menu,
+  Plus,
+  Search,
+  Settings2,
+  UserRound,
+  X,
+} from "lucide-react";
+import type { RoleKey } from "@prisma/client";
+import { NAV_SECTIONS } from "./nav-config";
+import { Brand } from "./brand";
+import { LocaleSwitcher } from "./locale-switcher";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { PageTransition } from "@/components/ui/motion";
+import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { SearchDialog } from "./search-dialog";
+import { hasPermission, PERMISSIONS } from "@/lib/permissions";
+import { cn } from "@/lib/utils";
+
+type ShellUser = {
+  id: string;
+  name: string;
+  email: string;
+  roles: RoleKey[];
+  permissions: string[];
+  employee: { employeeCode: string; jobTitle: string | null; wing: { name: string } } | null;
+};
+
+function useIsActive() {
+  const pathname = usePathname();
+  return (href: string, exact?: boolean) =>
+    exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
+}
+
+export function AppShell({
+  user,
+  unreadCount,
+  children,
+}: {
+  user: ShellUser;
+  unreadCount: number;
+  children: React.ReactNode;
+}) {
+  const t = useTranslations("nav");
+  const tc = useTranslations("common");
+  const tp = useTranslations("pwa");
+  const tr = useTranslations("roles");
+  const pathname = usePathname();
+  const isActive = useIsActive();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const breadcrumbs = useMemo(() => {
+    const parts = pathname.split("/").filter(Boolean);
+    const labelMap: Record<string, string> = {
+      dashboard: t("dashboard"),
+      workspace: t("workspace"),
+      tickets: t("tickets"),
+      new: t("newRequest"),
+      assets: t("assets"),
+      categories: t("categories"),
+      transfers: t("transfers"),
+      maintenance: t("maintenance"),
+      edit: tc("edit"),
+      organisation: t("organisation"),
+      wings: t("wings"),
+      departments: t("departments"),
+      rooms: t("rooms"),
+      employees: t("employees"),
+      reports: t("reports"),
+      "audit-logs": t("auditLogs"),
+      users: t("users"),
+      roles: t("roles"),
+      settings: t("settings"),
+      notifications: t("notifications"),
+      profile: t("profile"),
+      forbidden: tc("error"),
+    };
+
+    return parts.map((segment, index) => {
+      const href = "/" + parts.slice(0, index + 1).join("/");
+      const prev = parts[index - 1];
+      let label: string;
+      if (prev === "reports" && segment === "assets") label = t("assetReports");
+      else if (prev === "reports" && segment === "service") label = t("serviceReports");
+      else label = labelMap[segment] ?? tc("details");
+
+      return {
+        href,
+        label,
+        isLast: index === parts.length - 1,
+        linkable: segment !== "organisation",
+      };
+    });
+  }, [pathname, t, tc]);
+
+  const canCreateTicket = hasPermission(user.permissions, PERMISSIONS.TICKET_CREATE);
+  const canManageSettings = hasPermission(user.permissions, PERMISSIONS.SETTINGS_MANAGE);
+
+  async function handleLogout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+    } catch {
+      // Proceed to login even if request fails so client state clears.
+    } finally {
+      // Full navigation wipes in-memory Next.js client router cache across sessions.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign("/login");
+    }
+  }
+
+  const sections = useMemo(
+    () =>
+      NAV_SECTIONS.map((section) => ({
+        ...section,
+        items: section.items.filter(
+          (item) => !item.permissions || hasPermission(user.permissions, item.permissions),
+        ),
+      })).filter((section) => section.items.length > 0),
+    [user.permissions],
+  );
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const renderNav = (scope: "desktop" | "mobile") => (
+    <div className="flex h-full flex-col">
+      <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
+        <Brand inverse href="/dashboard" subtitle={user.employee?.wing.name ?? "ICT Division"} />
+        <button
+          type="button"
+          className="rounded p-1.5 text-white/50 hover:bg-white/10 hover:text-white lg:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-label={tc("close")}
+        >
+          <X className="size-4" />
+        </button>
+      </div>
+
+      {canCreateTicket ? (
+        <div className="px-3 pb-2 pt-3">
+          <Link
+            href="/tickets/new"
+            onClick={() => setMobileOpen(false)}
+            className="flex h-8 w-full items-center gap-2 rounded-md bg-white/10 px-2.5 text-[12px] font-medium text-white/90 transition-colors hover:bg-white/15"
+          >
+            <Plus className="size-3.5" />
+            {t("newRequest")}
+          </Link>
+        </div>
+      ) : null}
+
+      <nav className="no-scrollbar flex-1 overflow-y-auto px-2.5 pb-4" aria-label={tc("appShort")}>
+        {sections.map((section) => (
+          <div key={section.key} className="mb-3">
+            <p className="px-2 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/30">
+              {t(section.key)}
+            </p>
+            <ul className="space-y-0.5">
+              {section.items.map((item) => {
+                const Icon = item.icon;
+                const active = isActive(item.href, item.exact);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "group relative flex h-8 items-center gap-2.5 rounded-md px-2 text-[12.5px] transition-colors",
+                        active
+                          ? "bg-white/[0.09] font-medium text-white"
+                          : "text-white/60 hover:bg-white/5 hover:text-white/90",
+                      )}
+                    >
+                      {active ? (
+                        <motion.span
+                          layoutId={`sidebar-active-indicator-${scope}`}
+                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                          className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-[#7b93ff]"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                      <Icon className={cn("size-4 shrink-0", active ? "text-[#9db0ff]" : "text-white/35")} />
+                      <span className="truncate">{t(item.key)}</span>
+                      {item.key === "notifications" && unreadCount > 0 ? (
+                        <span className="ml-auto inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#7b93ff] px-1 text-[9px] font-semibold text-[#0c1220]">
+                          {unreadCount > 99 ? "99+" : unreadCount}
+                        </span>
+                      ) : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div className="border-t border-white/10 p-3">
+        <div className="flex items-center gap-2.5 rounded-md px-1 py-1">
+          <Avatar name={user.name} size="sm" className="bg-white/10 text-white" />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[12px] font-medium text-white/90">{user.name}</p>
+            <p className="truncate text-[10px] text-white/35">
+              {user.roles[0] ? tr(user.roles[0]) : user.email}
+            </p>
+          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="rounded p-1 text-white/40 hover:bg-white/10 hover:text-white"
+                aria-label={tc("profile")}
+              >
+                <ChevronDown className="size-3.5" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="top" align="end" className="w-52">
+              <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+              <DropdownMenuItem asChild>
+                <Link href="/profile">
+                  <UserRound /> {tc("profile")}
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/notifications">
+                  <Bell /> {tc("notifications")}
+                </Link>
+              </DropdownMenuItem>
+              {canManageSettings ? (
+                <DropdownMenuItem asChild>
+                  <Link href="/settings">
+                    <Settings2 /> {tc("settings")}
+                  </Link>
+                </DropdownMenuItem>
+              ) : null}
+              <DropdownMenuItem asChild>
+                <Link href="/docs" target="_blank">
+                  <BookOpen /> {t("documentation")}
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                destructive
+                disabled={loggingOut}
+                onSelect={(event) => {
+                  event.preventDefault();
+                  void handleLogout();
+                }}
+              >
+                <LogOut /> {loggingOut ? tc("loading") : tc("logout")}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-dvh bg-background">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-[13px] focus:text-foreground focus:shadow-lg"
+      >
+        {tp("skipToContent")}
+      </a>
+
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 border-r border-black/40 bg-sidebar lg:block">
+        {renderNav("desktop")}
+      </aside>
+
+      <AnimatePresence>
+        {mobileOpen ? (
+          <div className="fixed inset-0 z-50 lg:hidden">
+            <motion.button
+              type="button"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="absolute inset-0 bg-[#0b1220]/60 backdrop-blur-[1px]"
+              aria-label={tc("close")}
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-y-0 left-0 w-64 bg-sidebar shadow-2xl"
+            >
+              {renderNav("mobile")}
+            </motion.aside>
+          </div>
+        ) : null}
+      </AnimatePresence>
+
+      <div className="flex min-h-dvh flex-col lg:pl-60">
+        <header className="app-header sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur-md">
+          <div className="flex h-14 items-center gap-2.5 px-3 py-2 sm:px-5">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="lg:hidden"
+              onClick={() => setMobileOpen(true)}
+              aria-label={tp("toggleSidebar")}
+            >
+              <Menu className="size-4" />
+            </Button>
+
+            {breadcrumbs.length > 0 ? (
+              <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1 text-[12px] md:flex">
+                {breadcrumbs.map((crumb, idx) => (
+                  <span key={crumb.href} className="inline-flex min-w-0 items-center gap-1">
+                    {idx > 0 ? <ChevronRight className="size-3.5 shrink-0 text-muted/60" /> : null}
+                    {crumb.isLast || !crumb.linkable ? (
+                      <span className={cn("truncate", crumb.isLast ? "font-medium text-foreground" : "text-muted")}>
+                        {crumb.label}
+                      </span>
+                    ) : (
+                      <Link href={crumb.href} className="truncate text-muted transition-colors hover:text-foreground">
+                        {crumb.label}
+                      </Link>
+                    )}
+                  </span>
+                ))}
+                <span className="mx-2 h-4 w-px shrink-0 bg-border" aria-hidden="true" />
+              </nav>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="group flex h-8 w-full max-w-xs items-center gap-2 rounded-md border border-border bg-surface-muted px-2.5 text-left text-[12px] text-muted transition-colors hover:border-border-strong hover:bg-surface lg:max-w-sm"
+            >
+              <Search className="size-3.5 shrink-0" />
+              <span className="truncate">{tc("searchPlaceholder")}</span>
+              <kbd className="ml-auto hidden items-center gap-0.5 rounded border border-border bg-surface px-1.5 py-0.5 font-sans text-[10px] text-muted sm:inline-flex">
+                Ctrl K
+              </kbd>
+            </button>
+
+            <div className="ml-auto flex items-center gap-1.5">
+              <Link
+                href="/docs"
+                className="hidden items-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-medium text-muted transition-colors hover:bg-surface-muted hover:text-foreground xl:inline-flex"
+                target="_blank"
+              >
+                <CircleHelp className="size-3.5" /> {t("documentation")}
+                <ExternalLink className="size-2.5" />
+              </Link>
+              <span className="hidden h-4 w-px bg-border xl:block" aria-hidden="true" />
+              <ThemeToggle />
+              <LocaleSwitcher />
+              <Link
+                href="/notifications"
+                className="relative inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
+                aria-label={tc("notifications")}
+              >
+                <Bell className="size-4" />
+                {unreadCount > 0 ? (
+                  <span className="absolute right-1 top-1 inline-flex size-3.5 items-center justify-center rounded-full bg-critical text-[8px] font-bold leading-none text-white">
+                    {unreadCount > 9 ? "9+" : unreadCount}
+                  </span>
+                ) : null}
+              </Link>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label={user.name}
+                    className="ml-1 inline-flex items-center gap-2 rounded-md py-1 pl-1 pr-2 transition-colors hover:bg-surface-muted"
+                  >
+                    <Avatar name={user.name} size="sm" />
+                    <span className="hidden min-w-0 text-left leading-tight sm:block">
+                      <span className="block max-w-[140px] truncate text-[12px] font-medium text-foreground">{user.name}</span>
+                      <span className="block max-w-[140px] truncate text-[10px] text-muted">
+                        {user.employee?.jobTitle ?? tr(user.roles[0] ?? "EMPLOYEE")}
+                      </span>
+                    </span>
+                    <ChevronDown className="hidden size-3.5 text-muted sm:block" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-52">
+                  <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+                  <DropdownMenuItem asChild>
+                    <Link href="/profile">
+                      <UserRound /> {tc("profile")}
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/notifications">
+                      <Bell /> {tc("notifications")}
+                    </Link>
+                  </DropdownMenuItem>
+                  {canManageSettings ? (
+                    <DropdownMenuItem asChild>
+                      <Link href="/settings">
+                        <Settings2 /> {tc("settings")}
+                      </Link>
+                    </DropdownMenuItem>
+                  ) : null}
+                  <DropdownMenuItem asChild>
+                    <Link href="/docs" target="_blank">
+                      <BookOpen /> {t("documentation")}
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    destructive
+                    disabled={loggingOut}
+                    onSelect={(event) => {
+                      event.preventDefault();
+                      void handleLogout();
+                    }}
+                  >
+                    <LogOut /> {loggingOut ? tc("loading") : tc("logout")}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </div>
+        </header>
+
+        <main id="main-content" className="mx-auto w-full max-w-[1560px] flex-1 px-4 py-5 sm:px-5 lg:px-7 lg:py-6">
+          <PageTransition>{children}</PageTransition>
+        </main>
+
+        <footer className="no-print border-t border-border bg-surface/60 px-4 py-3 text-[11px] text-muted sm:px-5 lg:px-7">
+          <div className="mx-auto flex max-w-[1560px] flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span className="font-medium text-foreground/80">{tc("appShort")}</span>
+              <span>·</span>
+              <span>{user.employee?.wing.name ?? "ICT Division"}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/docs" target="_blank" className="transition-colors hover:text-foreground">
+                {t("documentation")}
+              </Link>
+              <Link href="/notifications" className="transition-colors hover:text-foreground">
+                {tc("notifications")}
+              </Link>
+              <Link href="/profile" className="transition-colors hover:text-foreground">
+                {tc("profile")}
+              </Link>
+              <span className="hidden font-mono text-[10.5px] sm:inline">Asia/Dhaka (UTC+6)</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+    </div>
+  );
+}
