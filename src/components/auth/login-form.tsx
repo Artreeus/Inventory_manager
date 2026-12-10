@@ -2,12 +2,14 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2, LockKeyhole, Mail } from "lucide-react";
+import { motion } from "motion/react";
+import { AlertCircle, ArrowRight, Check, Eye, EyeOff, Loader2, LockKeyhole, Mail, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { loginAction } from "@/server/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 type DemoAccount = { email: string; role: string };
 
@@ -33,10 +35,18 @@ export function LoginForm({
   }
 
   return (
-    <div className="w-full max-w-[380px]">
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full max-w-[400px]"
+    >
       <div className="mb-7">
-        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">
-          <span className="size-1.5 rounded-full bg-emerald-500" />
+        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted shadow-xs">
+          <span className="relative flex size-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+          </span>
           Secure sign-in
         </div>
         <h1 className="text-[22px] font-semibold tracking-tight text-foreground">{t("loginTitle")}</h1>
@@ -116,27 +126,53 @@ export function LoginForm({
       <p className="mt-4 text-center text-[11px] leading-4 text-muted">{t("securityNote")}</p>
 
       {demoAccounts.length > 0 ? (
-        <div className="mt-7 rounded-lg border border-dashed border-border-strong bg-surface-muted/60 p-3">
-          <div className="flex items-center justify-between">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{t("demoTitle")}</p>
-            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">{t("demoHint").split(" — ")[0]}</span>
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.38, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-7 rounded-xl border border-dashed border-border-strong bg-surface-muted/60 p-3.5"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">
+              <Sparkles className="size-3 text-primary" />
+              {t("demoTitle")}
+            </p>
+            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+              One-click load
+            </span>
           </div>
-          <div className="mt-2 grid gap-1">
-            {demoAccounts.map((account) => (
-              <button
-                key={account.email}
-                type="button"
-                onClick={() => applyDemoAccount(account.email)}
-                className="flex items-center justify-between gap-2 rounded px-1.5 py-1 text-left text-[11px] text-muted transition-colors hover:bg-surface hover:text-foreground"
-              >
-                <span className="truncate font-mono text-[10.5px]">{account.email}</span>
-                <span className="shrink-0 text-[10px] text-muted/80">{tr(account.role)}</span>
-              </button>
-            ))}
+          <div className="mt-2.5 grid gap-1.5 sm:grid-cols-2">
+            {demoAccounts.map((account) => {
+              const selected = email === account.email;
+              return (
+                <motion.button
+                  key={account.email}
+                  type="button"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => applyDemoAccount(account.email)}
+                  className={cn(
+                    "flex items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left text-[11px] transition-colors",
+                    selected
+                      ? "border-primary/50 bg-primary/10 text-foreground shadow-xs"
+                      : "border-border/70 bg-surface/80 text-muted hover:border-border-strong hover:bg-surface hover:text-foreground",
+                  )}
+                >
+                  <span className="truncate font-medium">{tr(account.role)}</span>
+                  {selected ? (
+                    <Check className="size-3 shrink-0 text-primary" />
+                  ) : (
+                    <span className="shrink-0 font-mono text-[9.5px] opacity-65">Load</span>
+                  )}
+                </motion.button>
+              );
+            })}
           </div>
-          <p className="mt-2 border-t border-border pt-2 text-[10px] leading-4 text-muted">{t("demoHint")}</p>
-        </div>
+          <p className="mt-2.5 border-t border-border pt-2 text-[10px] leading-4 text-muted">
+            {t("demoHint")}
+          </p>
+        </motion.div>
       ) : null}
-    </div>
+    </motion.div>
   );
 }

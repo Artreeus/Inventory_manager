@@ -7,7 +7,9 @@ import "./fonts/fonts.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
+  const baseUrl = process.env.APP_URL || "https://ict-ams-psi.vercel.app";
   return {
+    metadataBase: new URL(baseUrl),
     title: {
       default: t("title"),
       template: `%s · ICT-AMS`,
