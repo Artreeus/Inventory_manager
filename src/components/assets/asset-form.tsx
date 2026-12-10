@@ -81,6 +81,7 @@ export function AssetForm({
   const [state, formAction, pending] = useActionState<ActionState | undefined, FormData>(action, undefined);
   const [wingId, setWingId] = useState(defaults?.wingId ?? "");
   const [departmentId, setDepartmentId] = useState(defaults?.departmentId ?? "");
+  const [roomId, setRoomId] = useState(defaults?.roomId ?? "");
   const errors = state?.fieldErrors ?? {};
 
   useEffect(() => {
@@ -90,8 +91,8 @@ export function AssetForm({
     }
   }, [mode, state, tc, router]);
 
-  const visibleDepartments = wingId ? departments.filter((department) => department.wingId === wingId) : departments;
-  const visibleRooms = departmentId ? rooms.filter((room) => room.departmentId === departmentId) : rooms;
+  const visibleDepartments = wingId ? departments.filter((department) => department.wingId === wingId) : [];
+  const visibleRooms = departmentId ? rooms.filter((room) => room.departmentId === departmentId) : [];
   const visibleEmployees = wingId ? employees.filter((employee) => employee.wingId === wingId) : employees;
 
   return (
@@ -195,6 +196,7 @@ export function AssetForm({
                     onChange={(event) => {
                       setWingId(event.target.value);
                       setDepartmentId("");
+                      setRoomId("");
                     }}
                   >
                     <option value="">—</option>
@@ -211,9 +213,13 @@ export function AssetForm({
                     id="departmentId"
                     name="departmentId"
                     value={departmentId}
-                    onChange={(event) => setDepartmentId(event.target.value)}
+                    disabled={!wingId}
+                    onChange={(event) => {
+                      setDepartmentId(event.target.value);
+                      setRoomId("");
+                    }}
                   >
-                    <option value="">—</option>
+                    <option value="">{wingId ? "—" : "Select a wing first"}</option>
                     {visibleDepartments.map((department) => (
                       <option key={department.id} value={department.id}>
                         {department.name}
@@ -223,8 +229,14 @@ export function AssetForm({
                 </div>
                 <div>
                   <Label htmlFor="roomId">{t("room")}</Label>
-                  <Select id="roomId" name="roomId" defaultValue={defaults?.roomId ?? ""}>
-                    <option value="">—</option>
+                  <Select
+                    id="roomId"
+                    name="roomId"
+                    value={roomId}
+                    disabled={!departmentId}
+                    onChange={(event) => setRoomId(event.target.value)}
+                  >
+                    <option value="">{departmentId ? "—" : "Select a department first"}</option>
                     {visibleRooms.map((room) => (
                       <option key={room.id} value={room.id}>
                         {room.number} — {room.name}
