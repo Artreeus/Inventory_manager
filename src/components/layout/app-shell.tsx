@@ -14,6 +14,8 @@ import {
   ExternalLink,
   LogOut,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Plus,
   Search,
   Settings2,
@@ -26,6 +28,7 @@ import { Brand } from "./brand";
 import { LocaleSwitcher } from "./locale-switcher";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { PageTransition } from "@/components/ui/motion";
+import { RouteLoader3D } from "@/components/ui/route-loader-3d";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -49,10 +52,21 @@ type ShellUser = {
   employee: { employeeCode: string; jobTitle: string | null; wing: { name: string } } | null;
 };
 
+const ALL_NAV_HREFS = NAV_SECTIONS.flatMap((section) => section.items.map((item) => item.href));
+
 function useIsActive() {
   const pathname = usePathname();
-  return (href: string, exact?: boolean) =>
-    exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
+  return (href: string, exact?: boolean) => {
+    if (exact) return pathname === href;
+    const matches = pathname === href || pathname.startsWith(href + "/");
+    if (!matches) return false;
+    return !ALL_NAV_HREFS.some(
+      (other) =>
+        other !== href &&
+        other.length > href.length &&
+        (pathname === other || pathname.startsWith(other + "/")),
+    );
+  };
 }
 
 export function AppShell({
@@ -71,8 +85,47 @@ export function AppShell({
   const pathname = usePathname();
   const isActive = useIsActive();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [navigating, setNavigating] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+
+  useEffect(() => {
+    try {
+      setCollapsed(localStorage.getItem("ictams_sidebar_collapsed") === "true");
+    } catch {
+      // Ignore storage access errors.
+    }
+  }, []);
+
+  useEffect(() => {
+    setNavigating(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!navigating) return;
+    const timer = window.setTimeout(() => setNavigating(false), 6000);
+    return () => window.clearTimeout(timer);
+  }, [navigating]);
+
+  function toggleCollapsed() {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("ictams_sidebar_collapsed", String(next));
+      } catch {
+        // Ignore storage access errors.
+      }
+      return next;
+    });
+  }
+
+  function handleNavClick(href: string) {
+    setMobileOpen(false);
+    if (href !== pathname) {
+      setNavigating(true);
+    }
+  }
 
   const breadcrumbs = useMemo(() => {
     const parts = pathname.split("/").filter(Boolean);
@@ -157,140 +210,188 @@ export function AppShell({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const renderNav = (scope: "desktop" | "mobile") => (
-    <div className="flex h-full flex-col">
-      <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
-        <Brand inverse href="/dashboard" subtitle={user.employee?.wing.name ?? "ICT Division"} />
-        <button
-          type="button"
-          className="rounded p-1.5 text-white/50 hover:bg-white/10 hover:text-white lg:hidden"
-          onClick={() => setMobileOpen(false)}
-          aria-label={tc("close")}
-        >
-          <X className="size-4" />
-        </button>
-      </div>
-
-      {canCreateTicket ? (
-        <div className="px-3 pb-2 pt-3">
-          <Link
-            href="/tickets/new"
-            onClick={() => setMobileOpen(false)}
-            className="flex h-8 w-full items-center gap-2 rounded-md bg-white/10 px-2.5 text-[12px] font-medium text-white/90 transition-colors hover:bg-white/15"
-          >
-            <Plus className="size-3.5" />
-            {t("newRequest")}
-          </Link>
+  const renderNav = (scope: "desktop" | "mobile") => {
+    const isCollapsed = scope === "desktop" && collapsed;
+    return (
+      <div className="flex h-full flex-col">
+        <div className={cn("flex h-14 items-center border-b border-white/10", isCollapsed ? "justify-center px-2" : "justify-between px-4")}>
+          {isCollapsed ? (
+            <button
+              type="button"
+              onClick={toggleCollapsed}
+              title="Expand sidebar"
+              aria-label="Expand sidebar"
+              className="flex size-8 items-center justify-center rounded-md bg-white/10 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+            >
+              <PanelLeftOpen className="size-4" />
+            </button>
+          ) : (
+            <>
+              <Brand inverse href="/dashboard" subtitle={user.employee?.wing.name ?? "ICT Division"} />
+              <div className="flex items-center gap-1">
+                {scope === "desktop" ? (
+                  <button
+                    type="button"
+                    onClick={toggleCollapsed}
+                    title="Collapse sidebar"
+                    aria-label="Collapse sidebar"
+                    className="hidden rounded p-1.5 text-white/45 transition-colors hover:bg-white/10 hover:text-white lg:inline-flex"
+                  >
+                    <PanelLeftClose className="size-4" />
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="rounded p-1.5 text-white/50 hover:bg-white/10 hover:text-white lg:hidden"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label={tc("close")}
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+            </>
+          )}
         </div>
-      ) : null}
 
-      <nav className="no-scrollbar flex-1 overflow-y-auto px-2.5 pb-4" aria-label={tc("appShort")}>
-        {sections.map((section) => (
-          <div key={section.key} className="mb-3">
-            <p className="px-2 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/30">
-              {t(section.key)}
-            </p>
-            <ul className="space-y-0.5">
-              {section.items.map((item) => {
-                const Icon = item.icon;
-                const active = isActive(item.href, item.exact);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "group relative flex h-8 items-center gap-2.5 rounded-md px-2 text-[12.5px] transition-colors",
-                        active
-                          ? "bg-white/[0.09] font-medium text-white"
-                          : "text-white/60 hover:bg-white/5 hover:text-white/90",
-                      )}
+        {canCreateTicket ? (
+          <div className={cn("pb-2 pt-3", isCollapsed ? "px-2" : "px-3")}>
+            <Link
+              href="/tickets/new"
+              title={isCollapsed ? t("newRequest") : undefined}
+              onClick={() => handleNavClick("/tickets/new")}
+              className={cn(
+                "flex h-8 w-full items-center rounded-md bg-white/10 text-[12px] font-medium text-white/90 transition-colors hover:bg-white/15",
+                isCollapsed ? "justify-center px-0" : "gap-2 px-2.5",
+              )}
+            >
+              <Plus className="size-3.5 shrink-0" />
+              {!isCollapsed ? <span>{t("newRequest")}</span> : null}
+            </Link>
+          </div>
+        ) : null}
+
+        <nav className={cn("no-scrollbar flex-1 overflow-y-auto pb-4", isCollapsed ? "px-2" : "px-2.5")} aria-label={tc("appShort")}>
+          {sections.map((section, sectionIdx) => (
+            <div key={section.key} className="mb-3">
+              {isCollapsed ? (
+                sectionIdx > 0 ? <div className="mx-2 my-2 h-px bg-white/10" aria-hidden="true" /> : null
+              ) : (
+                <p className="px-2 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/30">
+                  {t(section.key)}
+                </p>
+              )}
+              <ul className="space-y-0.5">
+                {section.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = isActive(item.href, item.exact);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        title={isCollapsed ? t(item.key) : undefined}
+                        onClick={() => handleNavClick(item.href)}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "group relative flex h-8 items-center rounded-md text-[12.5px] transition-colors",
+                          isCollapsed ? "justify-center px-0" : "gap-2.5 px-2",
+                          active
+                            ? "bg-white/[0.09] font-medium text-white"
+                            : "text-white/60 hover:bg-white/5 hover:text-white/90",
+                        )}
+                      >
+                        {active ? (
+                          <motion.span
+                            layoutId={`sidebar-active-indicator-${scope}`}
+                            transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                            className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-[#7b93ff]"
+                            aria-hidden="true"
+                          />
+                        ) : null}
+                        <Icon className={cn("size-4 shrink-0", active ? "text-[#9db0ff]" : "text-white/35")} />
+                        {!isCollapsed ? <span className="truncate">{t(item.key)}</span> : null}
+                        {item.key === "notifications" && unreadCount > 0 ? (
+                          isCollapsed ? (
+                            <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#7b93ff]" />
+                          ) : (
+                            <span className="ml-auto inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#7b93ff] px-1 text-[9px] font-semibold text-[#0c1220]">
+                              {unreadCount > 99 ? "99+" : unreadCount}
+                            </span>
+                          )
+                        ) : null}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className={cn("border-t border-white/10", isCollapsed ? "p-2" : "p-3")}>
+          <div className={cn("flex items-center rounded-md py-1", isCollapsed ? "justify-center px-0" : "gap-2.5 px-1")}>
+            <Avatar name={user.name} size="sm" className="bg-white/10 text-white" />
+            {!isCollapsed ? (
+              <>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[12px] font-medium text-white/90">{user.name}</p>
+                  <p className="truncate text-[10px] text-white/35">
+                    {user.roles[0] ? tr(user.roles[0]) : user.email}
+                  </p>
+                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      className="rounded p-1 text-white/40 hover:bg-white/10 hover:text-white"
+                      aria-label={tc("profile")}
                     >
-                      {active ? (
-                        <motion.span
-                          layoutId={`sidebar-active-indicator-${scope}`}
-                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                          className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-[#7b93ff]"
-                          aria-hidden="true"
-                        />
-                      ) : null}
-                      <Icon className={cn("size-4 shrink-0", active ? "text-[#9db0ff]" : "text-white/35")} />
-                      <span className="truncate">{t(item.key)}</span>
-                      {item.key === "notifications" && unreadCount > 0 ? (
-                        <span className="ml-auto inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#7b93ff] px-1 text-[9px] font-semibold text-[#0c1220]">
-                          {unreadCount > 99 ? "99+" : unreadCount}
-                        </span>
-                      ) : null}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+                      <ChevronDown className="size-3.5" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent side="top" align="end" className="w-52">
+                    <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+                    <DropdownMenuItem asChild>
+                      <Link href="/profile" onClick={() => handleNavClick("/profile")}>
+                        <UserRound /> {tc("profile")}
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/notifications" onClick={() => handleNavClick("/notifications")}>
+                        <Bell /> {tc("notifications")}
+                      </Link>
+                    </DropdownMenuItem>
+                    {canManageSettings ? (
+                      <DropdownMenuItem asChild>
+                        <Link href="/settings" onClick={() => handleNavClick("/settings")}>
+                          <Settings2 /> {tc("settings")}
+                        </Link>
+                      </DropdownMenuItem>
+                    ) : null}
+                    <DropdownMenuItem asChild>
+                      <Link href="/docs" target="_blank">
+                        <BookOpen /> {t("documentation")}
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      destructive
+                      disabled={loggingOut}
+                      onSelect={(event) => {
+                        event.preventDefault();
+                        void handleLogout();
+                      }}
+                    >
+                      <LogOut /> {loggingOut ? tc("loading") : tc("logout")}
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </>
+            ) : null}
           </div>
-        ))}
-      </nav>
-
-      <div className="border-t border-white/10 p-3">
-        <div className="flex items-center gap-2.5 rounded-md px-1 py-1">
-          <Avatar name={user.name} size="sm" className="bg-white/10 text-white" />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[12px] font-medium text-white/90">{user.name}</p>
-            <p className="truncate text-[10px] text-white/35">
-              {user.roles[0] ? tr(user.roles[0]) : user.email}
-            </p>
-          </div>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className="rounded p-1 text-white/40 hover:bg-white/10 hover:text-white"
-                aria-label={tc("profile")}
-              >
-                <ChevronDown className="size-3.5" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent side="top" align="end" className="w-52">
-              <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
-              <DropdownMenuItem asChild>
-                <Link href="/profile">
-                  <UserRound /> {tc("profile")}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/notifications">
-                  <Bell /> {tc("notifications")}
-                </Link>
-              </DropdownMenuItem>
-              {canManageSettings ? (
-                <DropdownMenuItem asChild>
-                  <Link href="/settings">
-                    <Settings2 /> {tc("settings")}
-                  </Link>
-                </DropdownMenuItem>
-              ) : null}
-              <DropdownMenuItem asChild>
-                <Link href="/docs" target="_blank">
-                  <BookOpen /> {t("documentation")}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                destructive
-                disabled={loggingOut}
-                onSelect={(event) => {
-                  event.preventDefault();
-                  void handleLogout();
-                }}
-              >
-                <LogOut /> {loggingOut ? tc("loading") : tc("logout")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="min-h-dvh bg-background">
@@ -301,7 +402,12 @@ export function AppShell({
         {tp("skipToContent")}
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 border-r border-black/40 bg-sidebar lg:block">
+      <aside
+        className={cn(
+          "fixed inset-y-0 left-0 z-40 hidden border-r border-black/40 bg-sidebar transition-[width] duration-200 ease-out lg:block",
+          collapsed ? "w-[68px]" : "w-60",
+        )}
+      >
         {renderNav("desktop")}
       </aside>
 
@@ -331,7 +437,7 @@ export function AppShell({
         ) : null}
       </AnimatePresence>
 
-      <div className="flex min-h-dvh flex-col lg:pl-60">
+      <div className={cn("flex min-h-dvh flex-col transition-[padding] duration-200 ease-out", collapsed ? "lg:pl-[68px]" : "lg:pl-60")}>
         <header className="app-header sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur-md">
           <div className="flex h-14 items-center gap-2.5 px-3 py-2 sm:px-5">
             <Button
@@ -458,7 +564,20 @@ export function AppShell({
           </div>
         </header>
 
-        <main id="main-content" className="mx-auto w-full max-w-[1560px] flex-1 px-4 py-5 sm:px-5 lg:px-7 lg:py-6">
+        <main id="main-content" className="relative mx-auto w-full max-w-[1560px] flex-1 px-4 py-5 sm:px-5 lg:px-7 lg:py-6">
+          <AnimatePresence>
+            {navigating ? (
+              <motion.div
+                initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                transition={{ duration: 0.16 }}
+                className="pointer-events-none fixed right-5 top-[68px] z-50 rounded-xl border border-border-strong bg-surface/95 px-3.5 py-2 shadow-lg backdrop-blur-md"
+              >
+                <RouteLoader3D compact label="Switching view…" />
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
           <PageTransition>{children}</PageTransition>
         </main>
 
