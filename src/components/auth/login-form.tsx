@@ -1,0 +1,142 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import Link from "next/link";
+import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2, LockKeyhole, Mail } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { loginAction } from "@/server/actions/auth";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+type DemoAccount = { email: string; role: string };
+
+export function LoginForm({
+  next,
+  demoAccounts,
+  demoPassword,
+}: {
+  next?: string;
+  demoAccounts: DemoAccount[];
+  demoPassword?: string;
+}) {
+  const t = useTranslations("auth");
+  const tr = useTranslations("roles");
+  const [state, formAction, pending] = useActionState(loginAction, undefined);
+  const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  function applyDemoAccount(account: string) {
+    setEmail(account);
+    setPassword(demoPassword ?? "");
+  }
+
+  return (
+    <div className="w-full max-w-[380px]">
+      <div className="mb-7">
+        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">
+          <span className="size-1.5 rounded-full bg-emerald-500" />
+          Secure sign-in
+        </div>
+        <h1 className="text-[22px] font-semibold tracking-tight text-foreground">{t("loginTitle")}</h1>
+        <p className="mt-1.5 text-[13px] leading-5 text-muted">{t("loginSubtitle")}</p>
+      </div>
+
+      <form action={formAction} className="space-y-4" noValidate>
+        {next ? <input type="hidden" name="next" value={next} /> : null}
+
+        {state && !state.ok && state.message ? (
+          <div className="flex items-start gap-2 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-[12px] leading-5 text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/50 dark:text-rose-200" role="alert">
+            <AlertCircle className="mt-0.5 size-3.5 shrink-0" />
+            <span>{state.message}</span>
+          </div>
+        ) : null}
+
+        <div className="space-y-1.5">
+          <Label htmlFor="email">{t("email")}</Label>
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted" />
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="username"
+              placeholder="name@organisation.gov.bd"
+              className="pl-9"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              aria-invalid={Boolean(state?.fieldErrors?.email)}
+              required
+            />
+          </div>
+          {state?.fieldErrors?.email ? <p className="text-[11px] font-medium text-critical">{state.fieldErrors.email[0]}</p> : null}
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="password">{t("password")}</Label>
+            <Link href="/forgot-password" className="text-[11px] font-medium text-primary hover:underline">
+              {t("forgotPassword")}
+            </Link>
+          </div>
+          <div className="relative">
+            <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted" />
+            <Input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              placeholder="••••••••••"
+              className="pl-9 pr-9"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              aria-invalid={Boolean(state?.fieldErrors?.password)}
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted hover:text-foreground"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+            </button>
+          </div>
+          {state?.fieldErrors?.password ? <p className="text-[11px] font-medium text-critical">{state.fieldErrors.password[0]}</p> : null}
+        </div>
+
+        <Button type="submit" variant="primary" size="lg" className="w-full" disabled={pending}>
+          {pending ? <Loader2 className="size-4 animate-spin" /> : null}
+          {pending ? t("signingIn") : t("signIn")}
+          {!pending ? <ArrowRight className="size-4" /> : null}
+        </Button>
+      </form>
+
+      <p className="mt-4 text-center text-[11px] leading-4 text-muted">{t("securityNote")}</p>
+
+      {demoAccounts.length > 0 ? (
+        <div className="mt-7 rounded-lg border border-dashed border-border-strong bg-surface-muted/60 p-3">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{t("demoTitle")}</p>
+            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">{t("demoHint").split(" — ")[0]}</span>
+          </div>
+          <div className="mt-2 grid gap-1">
+            {demoAccounts.map((account) => (
+              <button
+                key={account.email}
+                type="button"
+                onClick={() => applyDemoAccount(account.email)}
+                className="flex items-center justify-between gap-2 rounded px-1.5 py-1 text-left text-[11px] text-muted transition-colors hover:bg-surface hover:text-foreground"
+              >
+                <span className="truncate font-mono text-[10.5px]">{account.email}</span>
+                <span className="shrink-0 text-[10px] text-muted/80">{tr(account.role)}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 border-t border-border pt-2 text-[10px] leading-4 text-muted">{t("demoHint")}</p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
