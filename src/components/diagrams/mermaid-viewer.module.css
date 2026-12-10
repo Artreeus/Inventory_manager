@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: diagram-appear 280ms ease-out both;
+  }
+}
+
+@keyframes diagram-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
