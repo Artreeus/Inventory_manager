@@ -1,0 +1,276 @@
+erDiagram
+  Organisation {
+    String id PK
+    String code UK
+  }
+  Wing {
+    String id PK
+    String organisationId FK
+  }
+  Organisation ||--o{ Wing : "organisation"
+  Department {
+    String id PK
+    String wingId FK
+  }
+  Wing ||--o{ Department : "wing"
+  Room {
+    String id PK
+    String departmentId FK
+  }
+  Department ||--o{ Room : "department"
+  EmployeeProfile {
+    String id PK
+    String userId FK
+    String employeeCode UK
+    String wingId FK
+    String departmentId FK
+    String roomId FK
+  }
+  User ||--o{ EmployeeProfile : "user"
+  Wing ||--o{ EmployeeProfile : "wing"
+  Department ||--o{ EmployeeProfile : "department"
+  Room ||--o{ EmployeeProfile : "room"
+  EmployeeTransfer {
+    String id PK
+    String employeeId FK
+  }
+  EmployeeProfile ||--o{ EmployeeTransfer : "employee"
+  User {
+    String id PK
+    String email UK
+  }
+  EmployeeProfile ||--o{ User : "employeeProfile"
+  NotificationPreference ||--o{ User : "notificationPreference"
+  Role {
+    String id PK
+    Enum key UK
+  }
+  Permission {
+    String id PK
+    String key UK
+  }
+  UserRole {
+    String id PK
+    String userId FK
+    String roleId FK
+  }
+  User ||--o{ UserRole : "user"
+  Role ||--o{ UserRole : "role"
+  RolePermission {
+    String id PK
+    String roleId FK
+    String permissionId FK
+  }
+  Role ||--o{ RolePermission : "role"
+  Permission ||--o{ RolePermission : "permission"
+  Session {
+    String id PK
+    String userId FK
+    String tokenHash UK
+  }
+  User ||--o{ Session : "user"
+  PasswordResetToken {
+    String id PK
+    String userId FK
+    String tokenHash UK
+  }
+  User ||--o{ PasswordResetToken : "user"
+  LoginAttempt {
+    String id PK
+    String userId FK
+  }
+  User ||--o{ LoginAttempt : "user"
+  AssetCategory {
+    String id PK
+    String code UK
+    String parentId FK
+  }
+  AssetCategory ||--o{ AssetCategory : "parent"
+  Asset {
+    String id PK
+    String assetTag UK
+    String categoryId FK
+    String subcategoryId FK
+    String serialNumber UK
+    String wingId FK
+    String departmentId FK
+    String roomId FK
+    String currentAssigneeId FK
+    String createdById FK
+  }
+  AssetCategory ||--o{ Asset : "category"
+  AssetCategory ||--o{ Asset : "subcategory"
+  Wing ||--o{ Asset : "wing"
+  Department ||--o{ Asset : "department"
+  Room ||--o{ Asset : "room"
+  EmployeeProfile ||--o{ Asset : "currentAssignee"
+  User ||--o{ Asset : "createdBy"
+  User ||--o{ Asset : "updatedBy"
+  AssetAssignment {
+    String id PK
+    String assetId FK
+    String employeeId FK
+    String roomId FK
+    String departmentId FK
+    String wingId FK
+    String assignedById FK
+  }
+  Asset ||--o{ AssetAssignment : "asset"
+  EmployeeProfile ||--o{ AssetAssignment : "employee"
+  Room ||--o{ AssetAssignment : "room"
+  Department ||--o{ AssetAssignment : "department"
+  Wing ||--o{ AssetAssignment : "wing"
+  User ||--o{ AssetAssignment : "assignedBy"
+  AssetTransfer {
+    String id PK
+    String assetId FK
+    String fromEmployeeId FK
+    String toEmployeeId FK
+    String fromRoomId FK
+    String toRoomId FK
+    String fromDepartmentId FK
+    String toDepartmentId FK
+    String fromWingId FK
+    String toWingId FK
+  }
+  Asset ||--o{ AssetTransfer : "asset"
+  EmployeeProfile ||--o{ AssetTransfer : "fromEmployee"
+  EmployeeProfile ||--o{ AssetTransfer : "toEmployee"
+  Room ||--o{ AssetTransfer : "fromRoom"
+  Room ||--o{ AssetTransfer : "toRoom"
+  Department ||--o{ AssetTransfer : "fromDepartment"
+  Department ||--o{ AssetTransfer : "toDepartment"
+  Wing ||--o{ AssetTransfer : "fromWing"
+  Wing ||--o{ AssetTransfer : "toWing"
+  User ||--o{ AssetTransfer : "requestedBy"
+  User ||--o{ AssetTransfer : "approvedBy"
+  AssetMaintenance {
+    String id PK
+    String assetId FK
+    String technicianId FK
+    String createdById FK
+  }
+  Asset ||--o{ AssetMaintenance : "asset"
+  User ||--o{ AssetMaintenance : "technician"
+  User ||--o{ AssetMaintenance : "createdBy"
+  AssetDocument {
+    String id PK
+    String assetId FK
+    String maintenanceId FK
+    String storageKey UK
+    String uploadedById FK
+  }
+  Asset ||--o{ AssetDocument : "asset"
+  AssetMaintenance ||--o{ AssetDocument : "maintenance"
+  User ||--o{ AssetDocument : "uploadedBy"
+  AssetWarranty {
+    String id PK
+    String assetId FK
+  }
+  Asset ||--o{ AssetWarranty : "asset"
+  AssetDisposal {
+    String id PK
+    String assetId FK
+    String approvedById FK
+  }
+  Asset ||--o{ AssetDisposal : "asset"
+  User ||--o{ AssetDisposal : "approvedBy"
+  ServiceCategory {
+    String id PK
+    String code UK
+  }
+  SLAConfiguration {
+    String id PK
+    Enum priority UK
+  }
+  Holiday {
+    String id PK
+    String organisationId FK
+  }
+  Organisation ||--o{ Holiday : "organisation"
+  ServiceTicket {
+    String id PK
+    String ticketNumber UK
+    String categoryId FK
+    String assetId FK
+    String requesterId FK
+    String wingId FK
+    String departmentId FK
+    String roomId FK
+    String assignedToId FK
+    String createdById FK
+  }
+  ServiceCategory ||--o{ ServiceTicket : "category"
+  Asset ||--o{ ServiceTicket : "asset"
+  User ||--o{ ServiceTicket : "requester"
+  User ||--o{ ServiceTicket : "createdBy"
+  User ||--o{ ServiceTicket : "assignedTo"
+  Wing ||--o{ ServiceTicket : "wing"
+  Department ||--o{ ServiceTicket : "department"
+  Room ||--o{ ServiceTicket : "room"
+  TicketAssignment {
+    String id PK
+    String ticketId FK
+    String technicianId FK
+    String assignedById FK
+  }
+  ServiceTicket ||--o{ TicketAssignment : "ticket"
+  User ||--o{ TicketAssignment : "technician"
+  User ||--o{ TicketAssignment : "assignedBy"
+  TicketComment {
+    String id PK
+    String ticketId FK
+    String authorId FK
+  }
+  ServiceTicket ||--o{ TicketComment : "ticket"
+  User ||--o{ TicketComment : "author"
+  TicketAttachment {
+    String id PK
+    String ticketId FK
+    String commentId FK
+    String storageKey UK
+    String uploadedById FK
+  }
+  ServiceTicket ||--o{ TicketAttachment : "ticket"
+  TicketComment ||--o{ TicketAttachment : "comment"
+  User ||--o{ TicketAttachment : "uploadedBy"
+  TicketStatusHistory {
+    String id PK
+    String ticketId FK
+    String changedById FK
+  }
+  ServiceTicket ||--o{ TicketStatusHistory : "ticket"
+  User ||--o{ TicketStatusHistory : "changedBy"
+  TicketPriorityHistory {
+    String id PK
+    String ticketId FK
+    String changedById FK
+  }
+  ServiceTicket ||--o{ TicketPriorityHistory : "ticket"
+  User ||--o{ TicketPriorityHistory : "changedBy"
+  Notification {
+    String id PK
+    String userId FK
+    String organisationId FK
+  }
+  User ||--o{ Notification : "user"
+  Organisation ||--o{ Notification : "organisation"
+  NotificationPreference {
+    String id PK
+    String userId FK
+  }
+  User ||--o{ NotificationPreference : "user"
+  AuditLog {
+    String id PK
+    String actorId FK
+  }
+  User ||--o{ AuditLog : "actor"
+  SystemSetting {
+    String id PK
+    String organisationId FK
+    String key UK
+  }
+  Organisation ||--o{ SystemSetting : "organisation"
+  Sequence {
+    String key PK
+  }
