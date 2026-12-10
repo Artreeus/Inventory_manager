@@ -19,8 +19,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const params = await searchParams;
   const tm = await getTranslations("meta");
 
-  const isDev = process.env.NODE_ENV !== "production";
-  const demoAccounts = isDev
+  const showDemoAccounts = process.env.SHOW_DEMO_ACCOUNTS !== "false";
+  const demoAccounts = showDemoAccounts
     ? [
         { email: "super.admin@example.org", role: "SUPER_ADMIN" },
         { email: "ict.admin@example.org", role: "ICT_ADMIN" },
@@ -30,7 +30,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         { email: "auditor@example.org", role: "MANAGEMENT" },
       ]
     : [];
-  const demoPassword = isDev ? process.env.SEED_DEFAULT_PASSWORD || "DevPass!2026" : undefined;
+  const demoPassword = showDemoAccounts ? process.env.SEED_DEFAULT_PASSWORD || "DevPass!2026" : undefined;
 
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
