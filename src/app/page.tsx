@@ -179,13 +179,18 @@ export default async function PublicLandingPage() {
       <main>
         <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#080b16] text-white">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_83%_24%,#19244d_0%,transparent_57%),radial-gradient(ellipse_at_0%_72%,#121c30_0%,transparent_57%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 -z-10 size-[420px] rounded-full bg-[#4f6bff]/18 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-24 bottom-8 -z-10 size-80 rounded-full bg-[#9af5d9]/10 blur-3xl" />
           <div aria-hidden="true" className="arch-grid-dark pointer-events-none absolute inset-0 -z-10 opacity-50 [mask-image:linear-gradient(180deg,#000,transparent_90%)]" />
 
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="grid items-center lg:min-h-[min(76svh,710px)] lg:grid-cols-[1.05fr_1fr]">
               <div className="relative z-10 max-w-2xl min-w-0 pt-11 sm:pt-20 lg:py-16">
-                <p className="flex items-center gap-2 text-xs font-medium text-[#c2cdfb] sm:text-sm">
-                  <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#9af5d9] shadow-[0_0_12px_#80efcbb3]" />
+                <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-[#c2cdfb] backdrop-blur-sm sm:text-xs">
+                  <span className="relative flex size-1.5 shrink-0">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#9af5d9] opacity-75" />
+                    <span aria-hidden="true" className="relative inline-flex size-1.5 rounded-full bg-[#9af5d9] shadow-[0_0_12px_#80efcbb3]" />
+                  </span>
                   {t("badge")}
                 </p>
                 <h1 className="mt-5 max-w-[14em] text-[clamp(2.45rem,6.3vw,4.5rem)] leading-[1.03] font-semibold tracking-[-0.062em] text-balance text-[#f6f7ff] lg:text-[clamp(3.25rem,5.1vw,4.5rem)]">
@@ -203,12 +208,16 @@ export default async function PublicLandingPage() {
                 <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-3 sm:gap-x-5">
                   <Button
                     size="lg"
-                    className="h-12 rounded-full bg-[#a7f2d8] px-6 font-semibold text-[#0f231f] shadow-[0_0_26px_#89edc440] hover:bg-[#c0f9e6] focus-visible:ring-[#b5f8e2]"
+                    className="group relative h-12 overflow-hidden rounded-full bg-[#a7f2d8] px-6 font-semibold text-[#0f231f] shadow-[0_0_26px_#89edc440] transition-all hover:-translate-y-0.5 hover:bg-[#c0f9e6] hover:shadow-[0_0_34px_#89edc466] focus-visible:ring-[#b5f8e2]"
                     asChild
                   >
                     <Link href={destination}>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                      />
                       {user ? t("ctaDashboard") : t("ctaLogin")}
-                      <ArrowRight className="size-4" />
+                      <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </Link>
                   </Button>
                   <a href="#preview" className="inline-flex min-h-11 items-center gap-2 rounded-md px-1 text-sm font-medium text-[#e8edff] transition-colors hover:text-[#a7f2d8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b5f8e2]">
