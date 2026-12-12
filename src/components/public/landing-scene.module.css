@@ -1,25 +1,12 @@
 .scene {
   --tilt-x: 0deg;
   --tilt-y: 0deg;
-  --spot-x: 52%;
-  --spot-y: 48%;
   position: relative;
   width: 100%;
   aspect-ratio: 1.12;
   container-type: inline-size;
   isolation: isolate;
   perspective: 1150px;
-}
-
-.halo {
-  position: absolute;
-  inset: -4% -16% -4%;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 56% 44%, rgba(92, 108, 255, 0.34), transparent 56%),
-    radial-gradient(ellipse at 32% 64%, rgba(136, 237, 221, 0.2), transparent 48%),
-    radial-gradient(circle at var(--spot-x) var(--spot-y), rgba(154, 245, 217, 0.16), transparent 46%);
-  animation: haloPulse 7.5s ease-in-out infinite;
 }
 
 .camera {
@@ -31,38 +18,25 @@
 
 .world {
   position: absolute;
-  top: 59%;
+  top: 58%;
   left: 50%;
-  width: 64%;
+  width: 66%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-36deg);
   transform-style: preserve-3d;
 }
 
-.ground,
 .orbit,
 .orbitInner {
   position: absolute;
   pointer-events: none;
 }
 
-.ground {
-  inset: -36%;
-  transform: translateZ(-28px);
-  background:
-    radial-gradient(ellipse, rgba(101, 119, 255, 0.28), transparent 66%),
-    linear-gradient(rgba(161, 175, 255, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(161, 175, 255, 0.13) 1px, transparent 1px);
-  background-size: 100% 100%, 8.5% 8.5%, 8.5% 8.5%;
-  mask-image: radial-gradient(ellipse, #000 18%, transparent 72%);
-}
-
 .orbit {
   inset: -16%;
-  border: 1px solid rgba(162, 173, 255, 0.34);
+  border: 1px solid rgba(162, 173, 255, 0.28);
   border-radius: 50%;
   transform: translateZ(-16px);
-  box-shadow: inset 0 0 42px rgba(98, 105, 247, 0.14), 0 0 54px #050717;
   transform-style: preserve-3d;
   animation: orbitSpin 26s linear infinite;
 }
@@ -70,14 +44,14 @@
 .orbit::after {
   position: absolute;
   inset: -7%;
-  border: 1px solid rgba(154, 245, 217, 0.18);
+  border: 1px solid rgba(154, 245, 217, 0.14);
   border-radius: inherit;
   content: "";
 }
 
 .orbitInner {
   inset: -9%;
-  border: 1px dashed rgba(162, 173, 255, 0.28);
+  border: 1px dashed rgba(162, 173, 255, 0.24);
   border-radius: 50%;
   transform: translateZ(-12px);
   animation: orbitSpinReverse 18s linear infinite;
@@ -92,14 +66,14 @@
   margin-left: -4px;
   border-radius: 9999px;
   background: #9af5d9;
-  box-shadow: 0 0 14px #80efcb, 0 0 28px rgba(136, 237, 221, 0.8);
+  box-shadow: 0 0 12px #80efcb;
 }
 
 .orbitNodeAlt {
   top: auto;
   bottom: -4px;
   background: #b6c8ff;
-  box-shadow: 0 0 14px #8fa4ff, 0 0 24px rgba(143, 164, 255, 0.8);
+  box-shadow: 0 0 12px #8fa4ff;
 }
 
 .orbitNodeCyan {
@@ -111,20 +85,20 @@
   width: 7px;
   height: 7px;
   background: #38bdf8;
-  box-shadow: 0 0 12px #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
 }
 
 .board {
   --thickness: 3.6cqw;
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(145, 162, 255, 0.78);
+  border: 1px solid rgba(145, 162, 255, 0.72);
   border-radius: 14px;
   background:
-    radial-gradient(ellipse at 55% 20%, rgba(88, 106, 212, 0.58), transparent 75%),
+    radial-gradient(ellipse at 55% 20%, rgba(88, 106, 212, 0.48), transparent 75%),
     linear-gradient(150deg, #253161, #0e173a 87%);
   transform-style: preserve-3d;
-  box-shadow: 0 0 32px rgba(98, 123, 255, 0.3), inset 0 0 26px rgba(88, 116, 255, 0.38);
+  box-shadow: inset 0 0 22px rgba(88, 116, 255, 0.34);
 }
 
 .boardFront,
@@ -198,7 +172,7 @@
   height: 6px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 12px currentColor;
+  box-shadow: 0 0 10px currentColor;
 }
 
 .trace:nth-child(2) { transform: rotate(90deg); color: #acb7ff; border-color: currentColor; animation-delay: 0.9s; }
@@ -250,7 +224,7 @@
   background:
     linear-gradient(135deg, rgba(213, 223, 255, 0.48), transparent 44%),
     linear-gradient(158deg, var(--surface), #141c44 90%);
-  box-shadow: inset 0 0 22px rgba(169, 185, 255, 0.28), 0 0 20px rgba(111, 123, 241, 0.36);
+  box-shadow: inset 0 0 22px rgba(169, 185, 255, 0.28), 0 0 16px rgba(111, 123, 241, 0.28);
 }
 
 .deckTop::after {
@@ -284,7 +258,7 @@
   background:
     linear-gradient(137deg, rgba(207, 217, 255, 0.74), transparent 50%),
     linear-gradient(154deg, #899fff, #4855b3 61%, #243370);
-  box-shadow: 0 0 26px rgba(155, 170, 255, 0.55), inset 0 0 14px rgba(240, 245, 255, 0.34);
+  box-shadow: 0 0 22px rgba(155, 170, 255, 0.46), inset 0 0 14px rgba(240, 245, 255, 0.34);
   transform-style: preserve-3d;
 }
 
@@ -304,7 +278,7 @@
   border: 1px solid #edf6ff;
   border-radius: 20%;
   background: rgba(154, 245, 217, 0.32);
-  box-shadow: 0 0 20px rgba(154, 245, 217, 0.7), inset 0 0 12px rgba(222, 246, 255, 0.52);
+  box-shadow: 0 0 18px rgba(154, 245, 217, 0.65), inset 0 0 12px rgba(222, 246, 255, 0.52);
   transform: rotate(45deg);
   animation: coreBeat 3.4s ease-in-out infinite;
 }
@@ -345,7 +319,7 @@
   border-radius: 2.2cqw;
   border: 1px solid rgba(167, 242, 216, 0.78);
   background: linear-gradient(145deg, rgba(167, 242, 216, 0.34), rgba(99, 130, 255, 0.28) 55%, rgba(15, 23, 42, 0.55));
-  box-shadow: inset 0 0 14px rgba(154, 245, 217, 0.42), 0 0 18px rgba(136, 237, 221, 0.28);
+  box-shadow: inset 0 0 14px rgba(154, 245, 217, 0.42), 0 0 14px rgba(136, 237, 221, 0.24);
   backface-visibility: visible;
 }
 
@@ -366,7 +340,7 @@
   margin-top: -2.2cqw;
   border-radius: 1cqw;
   background: linear-gradient(135deg, #f0faff, #9af5d9);
-  box-shadow: 0 0 22px #9af5d9, 0 0 42px rgba(136, 237, 221, 0.85);
+  box-shadow: 0 0 20px #9af5d9;
 }
 
 /* Tilted vertical gyro ring encircling the crystal core */
@@ -380,7 +354,7 @@
   margin-top: -12cqw;
   border-radius: 9999px;
   border: 1px solid rgba(154, 245, 217, 0.45);
-  box-shadow: 0 0 16px rgba(154, 245, 217, 0.22);
+  box-shadow: 0 0 14px rgba(154, 245, 217, 0.2);
   transform-style: preserve-3d;
   animation: holoRingSpin 10s linear infinite;
 }
@@ -414,7 +388,7 @@
   border: 1px solid rgba(169, 223, 255, 0.78);
   border-radius: 18%;
   background: linear-gradient(150deg, #95f3e6, #3b79ba 58%, #223a78);
-  box-shadow: 0 0 20px rgba(100, 237, 207, 0.5), inset 0 0 8px rgba(217, 255, 250, 0.46);
+  box-shadow: 0 0 16px rgba(100, 237, 207, 0.44), inset 0 0 8px rgba(217, 255, 250, 0.46);
   transform-style: preserve-3d;
   animation: portBob 4.8s ease-in-out infinite;
 }
@@ -423,7 +397,7 @@
   top: 8%;
   left: 83%;
   background: linear-gradient(150deg, #c9c8ff, #6c72d6 62%, #28336f);
-  box-shadow: 0 0 20px rgba(168, 178, 255, 0.5), inset 0 0 8px rgba(224, 231, 255, 0.44);
+  box-shadow: 0 0 16px rgba(168, 178, 255, 0.44), inset 0 0 8px rgba(224, 231, 255, 0.44);
   animation-delay: 1.4s;
 }
 
@@ -433,43 +407,9 @@
   animation-delay: 2.6s;
 }
 
-/* Floating 3D glass telemetry micro-badges styled in exact landing-page palette */
-.badge {
-  position: absolute;
-  z-index: 4;
-  border-radius: 12px;
-  border: 1px solid rgba(182, 200, 255, 0.18);
-  background: linear-gradient(145deg, rgba(13, 19, 38, 0.84), rgba(8, 11, 22, 0.72));
-  backdrop-filter: blur(12px);
-  box-shadow: 0 18px 38px -14px rgba(2, 6, 23, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  pointer-events: none;
-  transform: translate3d(0, 0, 42px);
-}
-
-.badgeTopLeft {
-  top: 7%;
-  left: 2%;
-  animation: badgeFloatA 6.4s ease-in-out infinite;
-}
-
-.badgeTopRight {
-  top: 12%;
-  right: 1%;
-  animation: badgeFloatB 7s ease-in-out infinite;
-}
-
-.badgeBottomRight {
-  bottom: 7%;
-  right: 3%;
-  animation: badgeFloatA 6.8s ease-in-out infinite reverse;
-}
-
 @media (max-width: 40rem) {
   .world {
     top: 55%;
-  }
-  .badge {
-    display: none;
   }
 }
 
@@ -536,23 +476,7 @@
   50% { opacity: 1; }
 }
 
-@keyframes haloPulse {
-  0%, 100% { opacity: 0.84; transform: scale(0.98); }
-  50% { opacity: 1; transform: scale(1.04); }
-}
-
-@keyframes badgeFloatA {
-  0%, 100% { transform: translate3d(0, -4px, 42px); }
-  50% { transform: translate3d(0, 6px, 52px); }
-}
-
-@keyframes badgeFloatB {
-  0%, 100% { transform: translate3d(0, 5px, 48px); }
-  50% { transform: translate3d(0, -6px, 58px); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .halo,
   .orbit,
   .orbitInner,
   .trace,
@@ -563,10 +487,7 @@
   .crystalCube,
   .holoRing,
   .coreMark,
-  .port,
-  .badgeTopLeft,
-  .badgeTopRight,
-  .badgeBottomRight {
+  .port {
     animation: none !important;
   }
 }

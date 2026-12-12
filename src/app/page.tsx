@@ -178,9 +178,7 @@ export default async function PublicLandingPage() {
 
       <main>
         <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#080b16] text-white">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_83%_24%,#19244d_0%,transparent_57%),radial-gradient(ellipse_at_0%_72%,#121c30_0%,transparent_57%)]" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 -z-10 size-[420px] rounded-full bg-[#4f6bff]/18 blur-3xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -left-24 bottom-8 -z-10 size-80 rounded-full bg-[#9af5d9]/10 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_0%_72%,#121c30_0%,transparent_57%)]" />
           <div aria-hidden="true" className="arch-grid-dark pointer-events-none absolute inset-0 -z-10 opacity-50 [mask-image:linear-gradient(180deg,#000,transparent_90%)]" />
 
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
