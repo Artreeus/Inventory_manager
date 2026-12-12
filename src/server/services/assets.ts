@@ -5,7 +5,7 @@ import type { SessionUser } from "@/lib/auth/session";
 import { assetScopeWhere } from "@/lib/auth/guards";
 import { hasPermission, PERMISSIONS } from "@/lib/permissions";
 import { assetImageUrl } from "@/lib/asset-image";
-import { mergeManufacturerOptions } from "@/lib/constants";
+import { mergeManufacturerOptions, mergeSupplierOptions } from "@/lib/constants";
 
 export type AssetSearchParams = {
   q?: string;
@@ -18,6 +18,7 @@ export type AssetSearchParams = {
   employeeId?: string;
   brand?: string;
   manufacturer?: string;
+  supplier?: string;
   warrantyExpiring?: string;
   page?: string;
   pageSize?: string;
@@ -40,6 +41,7 @@ export function assetWhereFrom(user: SessionUser, params: AssetSearchParams): Pr
         { brand: { contains: q, mode: "insensitive" } },
         { model: { contains: q, mode: "insensitive" } },
         { manufacturer: { contains: q, mode: "insensitive" } },
+        { supplier: { contains: q, mode: "insensitive" } },
       ],
     });
   }
@@ -53,6 +55,9 @@ export function assetWhereFrom(user: SessionUser, params: AssetSearchParams): Pr
   if (params.brand) filters.push({ brand: { contains: params.brand, mode: "insensitive" } });
   if (params.manufacturer?.trim()) {
     filters.push({ manufacturer: { equals: params.manufacturer.trim(), mode: "insensitive" } });
+  }
+  if (params.supplier?.trim()) {
+    filters.push({ supplier: { equals: params.supplier.trim(), mode: "insensitive" } });
   }
   if (params.scope === "mine" && user.employee) filters.push({ currentAssigneeId: user.employee.id });
   if (params.scope === "wing" && user.employee) filters.push({ wingId: user.employee.wingId });
@@ -153,6 +158,18 @@ export async function listAssetManufacturers(user: SessionUser): Promise<string[
     .filter((name): name is string => Boolean(name));
 }
 
+export async function listAssetSuppliers(user: SessionUser): Promise<string[]> {
+  const rows = await prisma.asset.findMany({
+    where: { AND: [assetScopeWhere(user), { supplier: { not: null } }] },
+    distinct: ["supplier"],
+    select: { supplier: true },
+    orderBy: { supplier: "asc" },
+  });
+  return rows
+    .map((r) => r.supplier?.trim())
+    .filter((name): name is string => Boolean(name));
+}
+
 export async function getAsset(user: SessionUser, id: string) {
   const asset = await prisma.asset.findFirst({
     where: { AND: [{ id }, assetScopeWhere(user)] },
@@ -222,7 +239,7 @@ export async function getAsset(user: SessionUser, id: string) {
 }
 
 export async function getAssetLookups(wingId?: string | null) {
-  const [categories, wings, departments, rooms, employees, existingManufacturers] = await Promise.all([
+  const [categories, wings, departments, rooms, employees, existingManufacturers, existingSuppliers] = await Promise.all([
     prisma.assetCategory.findMany({ where: { isActive: true }, orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }),
     prisma.wing.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" } }),
     prisma.department.findMany({ where: { isActive: true, ...(wingId ? { wingId } : {}) }, orderBy: { name: "asc" } }),
@@ -237,9 +254,15 @@ export async function getAssetLookups(wingId?: string | null) {
       distinct: ["manufacturer"],
       select: { manufacturer: true },
     }),
+    prisma.asset.findMany({
+      where: { supplier: { not: null } },
+      distinct: ["supplier"],
+      select: { supplier: true },
+    }),
   ]);
   const manufacturers = mergeManufacturerOptions(existingManufacturers.map((row) => row.manufacturer));
-  return { categories, wings, departments, rooms, employees, manufacturers };
+  const suppliers = mergeSupplierOptions(existingSuppliers.map((row) => row.supplier));
+  return { categories, wings, departments, rooms, employees, manufacturers, suppliers };
 }
 
 export async function listTransfers(user: SessionUser, params: { status?: string; page?: string; q?: string; scope?: string }) {

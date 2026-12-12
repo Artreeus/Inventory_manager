@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { AlertCircle, ImagePlus, Loader2, Save, Trash2, Upload } from "lucide-react";
 import { createAssetAction, updateAssetAction } from "@/server/actions/assets";
 import type { ActionState } from "@/lib/form";
-import { ASSET_CONDITIONS, ASSET_STATUSES, type KnownManufacturer } from "@/lib/constants";
+import { ASSET_CONDITIONS, ASSET_STATUSES, type KnownManufacturer, type KnownSupplier } from "@/lib/constants";
 import { prepareAssetImage } from "@/lib/client-image";
 import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
@@ -60,6 +60,7 @@ export function AssetForm({
   defaults,
   categories,
   manufacturers,
+  suppliers,
   wings,
   departments,
   rooms,
@@ -71,6 +72,7 @@ export function AssetForm({
   defaults?: AssetFormDefaults;
   categories: Category[];
   manufacturers: KnownManufacturer[];
+  suppliers: KnownSupplier[];
   wings: Wing[];
   departments: Department[];
   rooms: Room[];
@@ -437,7 +439,23 @@ export function AssetForm({
               </div>
               <div>
                 <Label htmlFor="supplier">{t("supplier")}</Label>
-                <Input id="supplier" name="supplier" maxLength={150} defaultValue={defaults?.supplier} />
+                <Combobox
+                  id="supplier"
+                  name="supplier"
+                  defaultValue={defaults?.supplier ?? ""}
+                  options={suppliers.map((vendor) => ({
+                    value: vendor.name,
+                    label: vendor.name,
+                    hint: vendor.focus,
+                  }))}
+                  placeholder={t("selectSupplier")}
+                  searchPlaceholder={t("searchSuppliers")}
+                  emptyText={tc("noResults")}
+                  allowCustom
+                  clearable
+                  customLabel={(q) => t("useCustomSupplier", { name: q })}
+                />
+                <FieldError errors={errors.supplier} />
               </div>
               <div>
                 <Label htmlFor="invoiceNumber">{t("invoiceNumber")}</Label>

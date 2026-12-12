@@ -29,6 +29,7 @@ export async function GET(request: Request) {
       roomId: url.searchParams.get("roomId") ?? undefined,
       employeeId: url.searchParams.get("employeeId") ?? undefined,
       manufacturer: url.searchParams.get("manufacturer") ?? undefined,
+      supplier: url.searchParams.get("supplier") ?? undefined,
       page: url.searchParams.get("page") ?? undefined,
       pageSize: url.searchParams.get("pageSize") ?? undefined,
       sort: url.searchParams.get("sort") ?? undefined,

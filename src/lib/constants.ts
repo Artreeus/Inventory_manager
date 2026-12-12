@@ -311,6 +311,59 @@ export function mergeManufacturerOptions(existingNames: (string | null | undefin
   return Array.from(seen.values());
 }
 
+export type KnownSupplier = {
+  name: string;
+  focus: string;
+};
+
+/** Well-known ICT hardware suppliers, authorized distributors, and vendors in Bangladesh. */
+export const WELL_KNOWN_BD_SUPPLIERS: readonly KnownSupplier[] = [
+  { name: "Star Tech Ltd.", focus: "Desktops, Laptops, Servers, Networking & Corporate ICT" },
+  { name: "Ryans Computers Ltd.", focus: "Laptops, Workstations, Printers & Enterprise IT" },
+  { name: "Global Brand PLC", focus: "Authorized Distributor — Asus, Lenovo, Dell, Brother, Networking" },
+  { name: "Smart Technologies (BD) Ltd.", focus: "Authorized Distributor — HP, Dell, Lenovo, Acer, Cisco" },
+  { name: "Computer Source Ltd.", focus: "Enterprise Hardware, Printers, Projectors & UPS" },
+  { name: "TechLand BD", focus: "Desktops, Laptops, Monitors, Storage & Peripherals" },
+  { name: "UCC (Universal Computer Center)", focus: "Authorized Distributor — Monitors, Components & Peripherals" },
+  { name: "Flora Limited", focus: "Corporate & Govt. ICT — HP, Cisco, Lenovo, Enterprise Solutions" },
+  { name: "Flora Systems Ltd.", focus: "Enterprise Printers, Scanners & Banking/Office Hardware" },
+  { name: "Daffodil Computers PLC", focus: "Corporate, Institutional & Education ICT Procurement" },
+  { name: "Thakral Information Systems", focus: "Enterprise Servers, Storage & Networking (HPE, IBM, Cisco)" },
+  { name: "Excel Technologies Ltd.", focus: "Authorized Distributor — TP-Link, Hikvision & Networking" },
+  { name: "Executive Machines Ltd.", focus: "Apple Authorized Enterprise & Education Reseller" },
+  { name: "Walton Digi-Tech Industries", focus: "Local Manufacturer & Corporate Supplier — PCs, UPS, Displays" },
+  { name: "J.A.N Associates", focus: "Canon Authorized Distributor — Printers, Copiers & Scanners" },
+  { name: "Binary Logic", focus: "Computers, Monitors, Networking & Office Accessories" },
+  { name: "SkyLand BD", focus: "Desktops, Laptops, Monitors & Office IT Hardware" },
+  { name: "Computer Village", focus: "Laptops, Desktops, Printers & Corporate IT Supplies" },
+  { name: "Creatus Computer", focus: "Workstations, Laptops, Monitors & Peripherals" },
+  { name: "Potaka IT", focus: "Desktops, Laptops & Office IT Equipment" },
+  { name: "Tech Republic Ltd.", focus: "Authorized Distributor — Dell, Lenovo & Networking" },
+  { name: "Data Edge Limited", focus: "Data Center, Enterprise Servers, Networking & Security" },
+  { name: "Gadget & Gear", focus: "Apple Authorized Reseller, Laptops & Accessories" },
+  { name: "Sumash Tech", focus: "Apple MacBook, Accessories & Office Devices" },
+  { name: "BDCOM Online Ltd.", focus: "Networking, Managed Switches, Routers & Connectivity" },
+  { name: "South Bangla Computers", focus: "Desktops, Printers & Office ICT Supplies" },
+  { name: "Bangladesh ICT Supplies Ltd.", focus: "Institutional & Government ICT Procurement" },
+  { name: "e-GP / Central Procurement", focus: "Government e-GP Tender & Central ICT Budget" },
+];
+
+export function mergeSupplierOptions(existingNames: (string | null | undefined)[] = []): KnownSupplier[] {
+  const seen = new Map<string, KnownSupplier>();
+  for (const item of WELL_KNOWN_BD_SUPPLIERS) {
+    seen.set(item.name.toLowerCase(), item);
+  }
+  for (const raw of existingNames) {
+    const trimmed = raw?.trim();
+    if (!trimmed) continue;
+    const key = trimmed.toLowerCase();
+    if (!seen.has(key)) {
+      seen.set(key, { name: trimmed, focus: "Custom" });
+    }
+  }
+  return Array.from(seen.values());
+}
+
 export const DEFAULT_SERVICE_CATEGORIES = [
   { name: "Computer / CPU Problem", code: "COMPUTER", priority: "NORMAL" },
   { name: "Printer Problem", code: "PRINTER", priority: "NORMAL" },

@@ -2,10 +2,21 @@ import { assetScopeWhere, employeeScopeWhere, requireUserOrThrow, ticketScopeWhe
 import { prisma } from "@/lib/prisma";
 import { hasPermission, PERMISSIONS } from "@/lib/permissions";
 import { handleApiError, ok } from "@/lib/api";
+import { assetImageUrl } from "@/lib/asset-image";
 
 export const dynamic = "force-dynamic";
 
-type Result = { id: string; label: string; sublabel?: string; href: string };
+type Result = {
+  id: string;
+  label: string;
+  sublabel?: string;
+  meta?: string;
+  badge?: string;
+  badgeKind?: "asset" | "ticket" | "org";
+  imageUrl?: string | null;
+  categoryCode?: string;
+  href: string;
+};
 
 export async function GET(request: Request) {
   try {
@@ -29,12 +40,33 @@ export async function GET(request: Request) {
         where: {
           AND: [
             assetScopeWhere(user),
-            { OR: [{ assetTag: like }, { name: like }, { serialNumber: like }, { brand: like }, { model: like }] },
+            {
+              OR: [
+                { assetTag: like },
+                { name: like },
+                { serialNumber: like },
+                { brand: like },
+                { model: like },
+                { manufacturer: like },
+                { supplier: like },
+              ],
+            },
           ],
         },
-        take: 5,
+        take: 6,
         orderBy: { updatedAt: "desc" },
-        select: { id: true, assetTag: true, name: true, status: true, room: { select: { number: true } } },
+        select: {
+          id: true,
+          assetTag: true,
+          name: true,
+          brand: true,
+          model: true,
+          manufacturer: true,
+          status: true,
+          updatedAt: true,
+          category: { select: { code: true, name: true } },
+          room: { select: { number: true } },
+        },
       }),
       prisma.serviceTicket.findMany({
         where: {
@@ -43,75 +75,143 @@ export async function GET(request: Request) {
             { OR: [{ ticketNumber: like }, { title: like }, { description: like }] },
           ],
         },
-        take: 5,
+        take: 6,
         orderBy: { submittedAt: "desc" },
-        select: { id: true, ticketNumber: true, title: true, status: true, requester: { select: { name: true } } },
+        select: {
+          id: true,
+          ticketNumber: true,
+          title: true,
+          status: true,
+          priority: true,
+          requester: { select: { name: true } },
+          category: { select: { name: true } },
+        },
       }),
       canReadEmployees
         ? prisma.employeeProfile.findMany({
             where: {
               AND: [
                 employeeScopeWhere(user),
-                { OR: [{ employeeCode: like }, { user: { is: { name: like } } }, { user: { is: { email: like } } }] },
+                {
+                  OR: [
+                    { employeeCode: like },
+                    { jobTitle: like },
+                    { user: { is: { name: like } } },
+                    { user: { is: { email: like } } },
+                    { department: { is: { name: like } } },
+                  ],
+                },
               ],
             },
-            take: 5,
+            take: 6,
             orderBy: { employeeCode: "asc" },
-            select: { id: true, employeeCode: true, jobTitle: true, user: { select: { name: true } }, department: { select: { name: true } } },
+            select: {
+              id: true,
+              employeeCode: true,
+              jobTitle: true,
+              user: { select: { name: true } },
+              department: { select: { name: true } },
+              wing: { select: { name: true } },
+            },
           })
         : Promise.resolve([]),
       canReadOrg
-        ? prisma.wing.findMany({ where: { OR: [{ name: like }, { code: like }] }, take: 3, orderBy: { sortOrder: "asc" }, select: { id: true, name: true, code: true } })
+        ? prisma.wing.findMany({
+            where: { OR: [{ name: like }, { code: like }] },
+            take: 4,
+            orderBy: { sortOrder: "asc" },
+            select: { id: true, name: true, code: true },
+          })
         : Promise.resolve([]),
       canReadOrg
         ? prisma.department.findMany({
             where: { OR: [{ name: like }, { code: like }] },
-            take: 3,
+            take: 4,
             orderBy: { name: "asc" },
-            select: { id: true, name: true, wing: { select: { name: true } } },
+            select: { id: true, name: true, code: true, wing: { select: { name: true } } },
           })
         : Promise.resolve([]),
       canReadOrg
         ? prisma.room.findMany({
             where: { OR: [{ name: like }, { number: like }, { building: like }] },
-            take: 3,
+            take: 4,
             orderBy: { number: "asc" },
             select: { id: true, name: true, number: true, department: { select: { name: true } } },
           })
         : Promise.resolve([]),
     ]);
 
+    const assetIds = assets.map((a) => a.id);
+    const assetsWithImages = assetIds.length
+      ? await prisma.asset.findMany({
+          where: { id: { in: assetIds }, imageKey: { not: null } },
+          select: { id: true },
+        })
+      : [];
+    const imageIdSet = new Set(assetsWithImages.map((a) => a.id));
+
     const data: Record<string, Result[]> = {
       assets: assets.map((asset) => ({
         id: asset.id,
-        label: `${asset.assetTag} — ${asset.name}`,
-        sublabel: asset.room?.number ? `Room ${asset.room.number}` : asset.status,
+        label: asset.name,
+        meta: asset.assetTag,
+        sublabel: [
+          asset.category.name,
+          asset.manufacturer ?? asset.brand,
+          asset.room?.number ? `Room ${asset.room.number}` : null,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+        badge: asset.status,
+        badgeKind: "asset",
+        imageUrl: imageIdSet.has(asset.id) ? assetImageUrl(asset.id, asset.updatedAt) : null,
+        categoryCode: asset.category.code,
         href: `/assets/${asset.id}`,
       })),
       tickets: tickets.map((ticket) => ({
         id: ticket.id,
-        label: `${ticket.ticketNumber} — ${ticket.title}`,
-        sublabel: `${ticket.requester.name} · ${ticket.status}`,
+        label: ticket.title,
+        meta: ticket.ticketNumber,
+        sublabel: [ticket.requester.name, ticket.category.name].filter(Boolean).join(" · "),
+        badge: ticket.status,
+        badgeKind: "ticket",
         href: `/tickets/${ticket.id}`,
       })),
       employees: employees.map((employee) => ({
         id: employee.id,
         label: employee.user.name,
-        sublabel: `${employee.employeeCode}${employee.jobTitle ? ` · ${employee.jobTitle}` : ""}${employee.department?.name ? ` · ${employee.department.name}` : ""}`,
+        meta: employee.employeeCode,
+        sublabel: [employee.jobTitle, employee.department?.name, employee.wing?.name]
+          .filter(Boolean)
+          .join(" · "),
         href: `/employees/${employee.id}`,
       })),
       organisation: [
-        ...wings.map((wing) => ({ id: `wing-${wing.id}`, label: wing.name, sublabel: `Wing · ${wing.code}`, href: `/organisation/wings?highlight=${wing.id}` })),
+        ...wings.map((wing) => ({
+          id: `wing-${wing.id}`,
+          label: wing.name,
+          meta: wing.code,
+          sublabel: "Wing",
+          badge: "Wing",
+          badgeKind: "org" as const,
+          href: `/organisation/wings?highlight=${wing.id}`,
+        })),
         ...departments.map((department) => ({
           id: `department-${department.id}`,
           label: department.name,
-          sublabel: `Department · ${department.wing.name}`,
+          meta: department.code,
+          sublabel: department.wing.name,
+          badge: "Department",
+          badgeKind: "org" as const,
           href: `/organisation/departments?highlight=${department.id}`,
         })),
         ...rooms.map((room) => ({
           id: `room-${room.id}`,
-          label: `${room.number} — ${room.name}`,
-          sublabel: `Room · ${room.department.name}`,
+          label: room.name,
+          meta: `Room ${room.number}`,
+          sublabel: room.department.name,
+          badge: "Room",
+          badgeKind: "org" as const,
           href: `/organisation/rooms?highlight=${room.id}`,
         })),
       ],

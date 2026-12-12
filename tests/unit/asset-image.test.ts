@@ -6,7 +6,12 @@ import {
   encodeAssetImageFile,
   validateAssetImageDataUrl,
 } from "@/lib/asset-image";
-import { mergeManufacturerOptions, WELL_KNOWN_MANUFACTURERS } from "@/lib/constants";
+import {
+  mergeManufacturerOptions,
+  mergeSupplierOptions,
+  WELL_KNOWN_BD_SUPPLIERS,
+  WELL_KNOWN_MANUFACTURERS,
+} from "@/lib/constants";
 import { UploadError } from "@/lib/storage";
 
 const VALID_PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00]);
@@ -55,11 +60,18 @@ describe("Asset image encoding & validation", () => {
   });
 });
 
-describe("Well-known manufacturers catalog", () => {
+describe("Well-known manufacturers & BD suppliers catalogs", () => {
   it("merges custom manufacturers case-insensitively without duplicating built-in companies", () => {
     const merged = mergeManufacturerOptions(["dell", "  Custom Hardware Corp  ", null, "HP", ""]);
     expect(merged.length).toBe(WELL_KNOWN_MANUFACTURERS.length + 1);
     expect(merged.some((m) => m.name === "Custom Hardware Corp" && m.focus === "Custom")).toBe(true);
     expect(merged.filter((m) => m.name.toLowerCase() === "dell").length).toBe(1);
+  });
+
+  it("merges custom suppliers case-insensitively without duplicating built-in BD vendors", () => {
+    const merged = mergeSupplierOptions(["star tech ltd.", "  Dhaka Local Vendor  ", null, "Ryans Computers Ltd.", ""]);
+    expect(merged.length).toBe(WELL_KNOWN_BD_SUPPLIERS.length + 1);
+    expect(merged.some((s) => s.name === "Dhaka Local Vendor" && s.focus === "Custom")).toBe(true);
+    expect(merged.filter((s) => s.name.toLowerCase() === "star tech ltd.").length).toBe(1);
   });
 });

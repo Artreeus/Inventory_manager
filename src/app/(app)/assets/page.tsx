@@ -16,7 +16,7 @@ import {
 import { requirePermission } from "@/lib/auth/guards";
 import { prisma } from "@/lib/prisma";
 import { hasPermission, PERMISSIONS } from "@/lib/permissions";
-import { listAssetManufacturers, listAssets } from "@/server/services/assets";
+import { listAssetManufacturers, listAssets, listAssetSuppliers } from "@/server/services/assets";
 import { formatCurrency, formatNumber, formatRelativeTime } from "@/lib/format";
 import { ASSET_CONDITIONS, ASSET_STATUSES } from "@/lib/constants";
 import { PageHeader, EmptyState } from "@/components/ui/page-header";
@@ -57,6 +57,7 @@ export default async function AssetsPage({ searchParams }: { searchParams: Searc
     condition: first(raw.condition),
     categoryId: first(raw.categoryId),
     manufacturer: first(raw.manufacturer),
+    supplier: first(raw.supplier),
     wingId: first(raw.wingId),
     departmentId: first(raw.departmentId),
     employeeId: first(raw.employeeId),
@@ -70,13 +71,14 @@ export default async function AssetsPage({ searchParams }: { searchParams: Searc
   };
 
   const canManageOrg = hasPermission(user.permissions, PERMISSIONS.ORG_READ);
-  const [data, categories, wings, manufacturers] = await Promise.all([
+  const [data, categories, wings, manufacturers, suppliers] = await Promise.all([
     listAssets(user, params),
     prisma.assetCategory.findMany({ where: { isActive: true }, orderBy: [{ sortOrder: "asc" }, { name: "asc" }], select: { id: true, name: true } }),
     canManageOrg
       ? prisma.wing.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true } })
       : Promise.resolve([]),
     listAssetManufacturers(user),
+    listAssetSuppliers(user),
   ]);
 
   const statusCounts = data.statusCounts;
@@ -99,6 +101,11 @@ export default async function AssetsPage({ searchParams }: { searchParams: Searc
     params.manufacturer && !manufacturers.some((m) => m.toLowerCase() === params.manufacturer?.toLowerCase())
       ? [params.manufacturer, ...manufacturers]
       : manufacturers;
+
+  const supplierOptions =
+    params.supplier && !suppliers.some((s) => s.toLowerCase() === params.supplier?.toLowerCase())
+      ? [params.supplier, ...suppliers]
+      : suppliers;
 
   return (
     <div className="space-y-4">
@@ -201,6 +208,16 @@ export default async function AssetsPage({ searchParams }: { searchParams: Searc
               {manufacturerOptions.map((company) => (
                 <option key={company} value={company}>
                   {company}
+                </option>
+              ))}
+            </Select>
+          ) : null}
+          {supplierOptions.length ? (
+            <Select name="supplier" defaultValue={params.supplier ?? ""} className="h-8 w-auto min-w-[145px] text-xs" aria-label={t("supplier")}>
+              <option value="">{tc("all")} — {t("supplier")}</option>
+              {supplierOptions.map((vendor) => (
+                <option key={vendor} value={vendor}>
+                  {vendor}
                 </option>
               ))}
             </Select>

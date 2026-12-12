@@ -27,8 +27,8 @@ DialogOverlay.displayName = "DialogOverlay";
 
 export const DialogContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { wide?: boolean }
->(({ className, children, wide, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { wide?: boolean; hideClose?: boolean }
+>(({ className, children, wide, hideClose, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
@@ -41,10 +41,12 @@ export const DialogContent = React.forwardRef<
       {...props}
     >
       <div className="max-h-[90dvh] overflow-y-auto">{children}</div>
-      <DialogPrimitive.Close className="absolute right-3.5 top-3.5 rounded-md p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground">
-        <X className="size-4" />
-        <span className="sr-only">Close</span>
-      </DialogPrimitive.Close>
+      {!hideClose ? (
+        <DialogPrimitive.Close className="absolute right-3.5 top-3.5 rounded-md p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground">
+          <X className="size-4" />
+          <span className="sr-only">Close</span>
+        </DialogPrimitive.Close>
+      ) : null}
     </DialogPrimitive.Content>
   </DialogPortal>
 ));
