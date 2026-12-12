@@ -137,7 +137,7 @@ export function SearchDialog({
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const [activeTab, setActiveTab] = useState<FilterTab>("all");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const [recent, setRecent] = useState<string[]>(() => readRecentSearches());
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -151,20 +151,21 @@ export function SearchDialog({
   function handleOpenChange(nextOpen: boolean) {
     if (nextOpen) {
       setRecent(readRecentSearches());
+      setActiveIndex(-1);
     } else {
       setQuery("");
       setPayload(EMPTY);
       setFailed(false);
       setLoading(false);
       setActiveTab("all");
-      setActiveIndex(0);
+      setActiveIndex(-1);
     }
     onOpenChange(nextOpen);
   }
 
   function handleQueryChange(nextQuery: string) {
     setQuery(nextQuery);
-    setActiveIndex(0);
+    setActiveIndex(-1);
     if (nextQuery.trim().length < 2) {
       setPayload(EMPTY);
       setLoading(false);
@@ -260,8 +261,9 @@ export function SearchDialog({
     return items;
   }, [isSearching, matchedQuickActions, visibleGroups, payload, activeTab]);
 
-  const safeActiveIndex = flatItems.length > 0 ? Math.min(activeIndex, flatItems.length - 1) : 0;
-  const activeKey = flatItems[safeActiveIndex]?.key;
+  const safeActiveIndex =
+    activeIndex >= 0 && flatItems.length > 0 ? Math.min(activeIndex, flatItems.length - 1) : -1;
+  const activeKey = safeActiveIndex >= 0 ? flatItems[safeActiveIndex]?.key : undefined;
 
   const availableTabs = useMemo<FilterTab[]>(() => {
     const tabs: FilterTab[] = ["all"];
@@ -296,19 +298,19 @@ export function SearchDialog({
     if (event.key === "ArrowDown") {
       event.preventDefault();
       if (flatItems.length === 0) return;
-      const next = (safeActiveIndex + 1) % flatItems.length;
+      const next = safeActiveIndex < 0 ? 0 : (safeActiveIndex + 1) % flatItems.length;
       setActiveIndex(next);
       const target = listRef.current?.querySelector<HTMLElement>(`[data-item-key="${CSS.escape(flatItems[next].key)}"]`);
       target?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       if (flatItems.length === 0) return;
-      const next = (safeActiveIndex - 1 + flatItems.length) % flatItems.length;
+      const next = safeActiveIndex < 0 ? flatItems.length - 1 : (safeActiveIndex - 1 + flatItems.length) % flatItems.length;
       setActiveIndex(next);
       const target = listRef.current?.querySelector<HTMLElement>(`[data-item-key="${CSS.escape(flatItems[next].key)}"]`);
       target?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter") {
-      const current = flatItems[safeActiveIndex];
+      const current = safeActiveIndex >= 0 ? flatItems[safeActiveIndex] : isSearching ? flatItems[0] : undefined;
       if (current) {
         event.preventDefault();
         go(current.href, current.saveTerm);
@@ -318,7 +320,7 @@ export function SearchDialog({
       const idx = availableTabs.indexOf(activeTab);
       const nextTab = availableTabs[(idx + 1) % availableTabs.length];
       setActiveTab(nextTab);
-      setActiveIndex(0);
+      setActiveIndex(-1);
     }
   }
 
@@ -333,7 +335,10 @@ export function SearchDialog({
         <DialogDescription className="sr-only">{t("searchHint")}</DialogDescription>
 
         {/* Search input header */}
-        <div className="flex items-center gap-2.5 border-b border-border bg-surface px-4 py-1">
+        <div
+          onMouseDown={() => setActiveIndex(-1)}
+          className="flex items-center gap-2.5 border-b border-border bg-surface px-4 py-1"
+        >
           {loading ? (
             <Loader2 className="size-4 shrink-0 animate-spin text-primary" />
           ) : (
@@ -344,6 +349,7 @@ export function SearchDialog({
             autoFocus
             value={query}
             onChange={(event) => handleQueryChange(event.target.value)}
+            onFocus={() => setActiveIndex(-1)}
             onKeyDown={handleKeyDown}
             placeholder={tc("searchPlaceholder")}
             className="h-12 w-full bg-transparent text-[13.5px] font-medium text-foreground outline-none placeholder:font-normal placeholder:text-muted/75"
@@ -386,7 +392,7 @@ export function SearchDialog({
                   type="button"
                   onClick={() => {
                     setActiveTab(tab);
-                    setActiveIndex(0);
+                    setActiveIndex(-1);
                     inputRef.current?.focus();
                   }}
                   className={cn(
@@ -412,7 +418,11 @@ export function SearchDialog({
         ) : null}
 
         {/* Results body */}
-        <div ref={listRef} className="max-h-[58dvh] overflow-y-auto p-2.5">
+        <div
+          ref={listRef}
+          onMouseLeave={() => setActiveIndex(-1)}
+          className="max-h-[58dvh] overflow-y-auto p-2.5"
+        >
           {!isSearching ? (
             <div className="space-y-4">
               {recent.length > 0 ? (

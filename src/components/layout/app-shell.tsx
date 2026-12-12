@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -52,6 +52,38 @@ type ShellUser = {
   employee: { employeeCode: string; jobTitle: string | null; wing: { name: string } } | null;
 };
 
+const SIDEBAR_STORAGE_KEY = "ictams_sidebar_collapsed";
+const sidebarListeners = new Set<() => void>();
+
+function subscribeSidebar(listener: () => void) {
+  sidebarListeners.add(listener);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === SIDEBAR_STORAGE_KEY) listener();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    sidebarListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getSidebarCollapsedSnapshot(): boolean {
+  try {
+    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function setSidebarCollapsedStorage(next: boolean) {
+  try {
+    window.localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+  } catch {
+    // Ignore storage access errors.
+  }
+  sidebarListeners.forEach((listener) => listener());
+}
+
 const ALL_NAV_HREFS = NAV_SECTIONS.flatMap((section) => section.items.map((item) => item.href));
 
 function useIsActive() {
@@ -85,45 +117,27 @@ export function AppShell({
   const pathname = usePathname();
   const isActive = useIsActive();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
-  const [navigating, setNavigating] = useState(false);
+  const collapsed = useSyncExternalStore(subscribeSidebar, getSidebarCollapsedSnapshot, () => false);
+  const [navTarget, setNavTarget] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
-  useEffect(() => {
-    try {
-      setCollapsed(localStorage.getItem("ictams_sidebar_collapsed") === "true");
-    } catch {
-      // Ignore storage access errors.
-    }
-  }, []);
-
-  useEffect(() => {
-    setNavigating(false);
-  }, [pathname]);
+  const navigating = navTarget !== null && navTarget !== pathname;
 
   useEffect(() => {
     if (!navigating) return;
-    const timer = window.setTimeout(() => setNavigating(false), 6000);
+    const timer = window.setTimeout(() => setNavTarget(null), 6000);
     return () => window.clearTimeout(timer);
   }, [navigating]);
 
   function toggleCollapsed() {
-    setCollapsed((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem("ictams_sidebar_collapsed", String(next));
-      } catch {
-        // Ignore storage access errors.
-      }
-      return next;
-    });
+    setSidebarCollapsedStorage(!collapsed);
   }
 
   function handleNavClick(href: string) {
     setMobileOpen(false);
     if (href !== pathname) {
-      setNavigating(true);
+      setNavTarget(href);
     }
   }
 
@@ -214,20 +228,20 @@ export function AppShell({
     const isCollapsed = scope === "desktop" && collapsed;
     return (
       <div className="flex h-full flex-col">
-        <div className={cn("flex h-14 items-center border-b border-white/10", isCollapsed ? "justify-center px-2" : "justify-between px-4")}>
+        <div className={cn("flex h-14 items-center border-b border-border dark:border-white/10", isCollapsed ? "justify-center px-2" : "justify-between px-4")}>
           {isCollapsed ? (
             <button
               type="button"
               onClick={toggleCollapsed}
               title="Expand sidebar"
               aria-label="Expand sidebar"
-              className="flex size-8 items-center justify-center rounded-md bg-white/10 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+              className="flex size-8 items-center justify-center rounded-md border border-border bg-surface-muted text-foreground/80 transition-colors hover:bg-accent hover:text-primary dark:border-transparent dark:bg-white/10 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white"
             >
               <PanelLeftOpen className="size-4" />
             </button>
           ) : (
             <>
-              <Brand inverse href="/dashboard" subtitle={user.employee?.wing.name ?? "ICT Division"} />
+              <Brand href="/dashboard" subtitle={user.employee?.wing.name ?? "ICT Division"} />
               <div className="flex items-center gap-1">
                 {scope === "desktop" ? (
                   <button
@@ -235,14 +249,14 @@ export function AppShell({
                     onClick={toggleCollapsed}
                     title="Collapse sidebar"
                     aria-label="Collapse sidebar"
-                    className="hidden rounded p-1.5 text-white/45 transition-colors hover:bg-white/10 hover:text-white lg:inline-flex"
+                    className="hidden rounded p-1.5 text-muted transition-colors hover:bg-surface-muted hover:text-foreground dark:text-white/45 dark:hover:bg-white/10 dark:hover:text-white lg:inline-flex"
                   >
                     <PanelLeftClose className="size-4" />
                   </button>
                 ) : null}
                 <button
                   type="button"
-                  className="rounded p-1.5 text-white/50 hover:bg-white/10 hover:text-white lg:hidden"
+                  className="rounded p-1.5 text-muted hover:bg-surface-muted hover:text-foreground dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
                   onClick={() => setMobileOpen(false)}
                   aria-label={tc("close")}
                 >
@@ -260,7 +274,7 @@ export function AppShell({
               title={isCollapsed ? t("newRequest") : undefined}
               onClick={() => handleNavClick("/tickets/new")}
               className={cn(
-                "flex h-8 w-full items-center rounded-md bg-white/10 text-[12px] font-medium text-white/90 transition-colors hover:bg-white/15",
+                "flex h-8 w-full items-center rounded-md border border-primary/20 bg-primary/10 text-[12px] font-medium text-primary transition-colors hover:bg-primary/15 dark:border-transparent dark:bg-white/10 dark:text-white/90 dark:hover:bg-white/15",
                 isCollapsed ? "justify-center px-0" : "gap-2 px-2.5",
               )}
             >
@@ -274,9 +288,9 @@ export function AppShell({
           {sections.map((section, sectionIdx) => (
             <div key={section.key} className="mb-3">
               {isCollapsed ? (
-                sectionIdx > 0 ? <div className="mx-2 my-2 h-px bg-white/10" aria-hidden="true" /> : null
+                sectionIdx > 0 ? <div className="mx-2 my-2 h-px bg-border dark:bg-white/10" aria-hidden="true" /> : null
               ) : (
-                <p className="px-2 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/30">
+                <p className="px-2 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted/75 dark:text-white/35">
                   {t(section.key)}
                 </p>
               )}
@@ -295,25 +309,32 @@ export function AppShell({
                           "group relative flex h-8 items-center rounded-md text-[12.5px] transition-colors",
                           isCollapsed ? "justify-center px-0" : "gap-2.5 px-2",
                           active
-                            ? "bg-white/[0.09] font-medium text-white"
-                            : "text-white/60 hover:bg-white/5 hover:text-white/90",
+                            ? "bg-accent font-medium text-primary dark:bg-white/[0.09] dark:text-white"
+                            : "text-muted hover:bg-surface-muted hover:text-foreground dark:text-white/60 dark:hover:bg-white/5 dark:hover:text-white/90",
                         )}
                       >
                         {active ? (
                           <motion.span
                             layoutId={`sidebar-active-indicator-${scope}`}
                             transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                            className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-[#7b93ff]"
+                            className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-primary dark:bg-[#7b93ff]"
                             aria-hidden="true"
                           />
                         ) : null}
-                        <Icon className={cn("size-4 shrink-0", active ? "text-[#9db0ff]" : "text-white/35")} />
+                        <Icon
+                          className={cn(
+                            "size-4 shrink-0 transition-colors",
+                            active
+                              ? "text-primary dark:text-[#9db0ff]"
+                              : "text-muted/75 group-hover:text-foreground dark:text-white/35 dark:group-hover:text-white/75",
+                          )}
+                        />
                         {!isCollapsed ? <span className="truncate">{t(item.key)}</span> : null}
                         {item.key === "notifications" && unreadCount > 0 ? (
                           isCollapsed ? (
-                            <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#7b93ff]" />
+                            <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-primary dark:bg-[#7b93ff]" />
                           ) : (
-                            <span className="ml-auto inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#7b93ff] px-1 text-[9px] font-semibold text-[#0c1220]">
+                            <span className="ml-auto inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-semibold text-white dark:bg-[#7b93ff] dark:text-[#0c1220]">
                               {unreadCount > 99 ? "99+" : unreadCount}
                             </span>
                           )
@@ -327,14 +348,14 @@ export function AppShell({
           ))}
         </nav>
 
-        <div className={cn("border-t border-white/10", isCollapsed ? "p-2" : "p-3")}>
+        <div className={cn("border-t border-border dark:border-white/10", isCollapsed ? "p-2" : "p-3")}>
           <div className={cn("flex items-center rounded-md py-1", isCollapsed ? "justify-center px-0" : "gap-2.5 px-1")}>
-            <Avatar name={user.name} size="sm" className="bg-white/10 text-white" />
+            <Avatar name={user.name} size="sm" className="bg-primary/10 text-primary dark:bg-white/10 dark:text-white" />
             {!isCollapsed ? (
               <>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12px] font-medium text-white/90">{user.name}</p>
-                  <p className="truncate text-[10px] text-white/35">
+                  <p className="truncate text-[12px] font-medium text-foreground dark:text-white/90">{user.name}</p>
+                  <p className="truncate text-[10px] text-muted dark:text-white/40">
                     {user.roles[0] ? tr(user.roles[0]) : user.email}
                   </p>
                 </div>
@@ -342,7 +363,7 @@ export function AppShell({
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
-                      className="rounded p-1 text-white/40 hover:bg-white/10 hover:text-white"
+                      className="rounded p-1 text-muted hover:bg-surface-muted hover:text-foreground dark:text-white/40 dark:hover:bg-white/10 dark:hover:text-white"
                       aria-label={tc("profile")}
                     >
                       <ChevronDown className="size-3.5" />
@@ -404,7 +425,7 @@ export function AppShell({
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 hidden border-r border-black/40 bg-sidebar transition-[width] duration-200 ease-out lg:block",
+          "fixed inset-y-0 left-0 z-40 hidden border-r border-border bg-sidebar transition-[width] duration-200 ease-out dark:border-white/10 lg:block",
           collapsed ? "w-[68px]" : "w-60",
         )}
       >
@@ -429,7 +450,7 @@ export function AppShell({
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-y-0 left-0 w-64 bg-sidebar shadow-2xl"
+              className="absolute inset-y-0 left-0 w-64 border-r border-border bg-sidebar shadow-2xl dark:border-white/10"
             >
               {renderNav("mobile")}
             </motion.aside>
