@@ -59,7 +59,7 @@ export function TicketForm({
             ) : null}
 
             <div>
-              <Label htmlFor="title">{t("requestTitle")}</Label>
+              <Label htmlFor="title" required>{t("requestTitle")}</Label>
               <Input
                 id="title"
                 name="title"
@@ -73,7 +73,7 @@ export function TicketForm({
             </div>
 
             <div>
-              <Label htmlFor="description">{t("description")}</Label>
+              <Label htmlFor="description" required>{t("description")}</Label>
               <Textarea
                 id="description"
                 name="description"
@@ -90,7 +90,7 @@ export function TicketForm({
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <Label htmlFor="categoryId">{t("category")}</Label>
+                <Label htmlFor="categoryId" required>{t("category")}</Label>
                 <Select id="categoryId" name="categoryId" required defaultValue="" aria-invalid={Boolean(errors.categoryId)}>
                   <option value="" disabled>
                     Select a category

@@ -154,13 +154,13 @@ export function AssetForm({
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="name">{t("name")}</Label>
+                <Label htmlFor="name" required>{t("name")}</Label>
                 <Input id="name" name="name" required minLength={2} maxLength={150} defaultValue={defaults?.name} aria-invalid={Boolean(errors.name)} />
                 <FieldError errors={errors.name} />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="categoryId">{t("category")}</Label>
+                  <Label htmlFor="categoryId" required>{t("category")}</Label>
                   <Select
                     id="categoryId"
                     name="categoryId"

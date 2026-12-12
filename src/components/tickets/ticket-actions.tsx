@@ -224,7 +224,7 @@ export function TicketActionPanel({
           submitLabel={t("resolve")}
         >
           <div>
-            <Label htmlFor={`resolution-${ticketId}`}>{t("resolutionNotes")}</Label>
+            <Label htmlFor={`resolution-${ticketId}`} required>{t("resolutionNotes")}</Label>
             <Textarea
               id={`resolution-${ticketId}`}
               name="resolutionNotes"
@@ -251,7 +251,7 @@ export function TicketActionPanel({
           submitLabel={t("hold")}
         >
           <div>
-            <Label htmlFor={`hold-${ticketId}`}>{t("holdReason")}</Label>
+            <Label htmlFor={`hold-${ticketId}`} required>{t("holdReason")}</Label>
             <Textarea id={`hold-${ticketId}`} name="holdReason" required minLength={3} rows={3} />
           </div>
         </DialogAction>
@@ -293,7 +293,7 @@ export function TicketActionPanel({
           submitLabel={t("reopen")}
         >
           <div>
-            <Label htmlFor={`reopen-${ticketId}`}>{t("reopenReason")}</Label>
+            <Label htmlFor={`reopen-${ticketId}`} required>{t("reopenReason")}</Label>
             <Textarea id={`reopen-${ticketId}`} name="reason" required minLength={5} rows={4} />
           </div>
         </DialogAction>
@@ -309,7 +309,7 @@ export function TicketActionPanel({
           submitLabel={t("assign")}
         >
           <div>
-            <Label htmlFor={`technician-${ticketId}`}>{t("assignee")}</Label>
+            <Label htmlFor={`technician-${ticketId}`} required>{t("assignee")}</Label>
             <Select id={`technician-${ticketId}`} name="technicianId" required defaultValue={currentAssigneeId ?? ""}>
               <option value="" disabled>
                 Select a technician
@@ -342,7 +342,7 @@ export function TicketActionPanel({
           submitLabel={tc("save")}
         >
           <div>
-            <Label htmlFor={`priority-${ticketId}`}>{t("priority")}</Label>
+            <Label htmlFor={`priority-${ticketId}`} required>{t("priority")}</Label>
             <Select id={`priority-${ticketId}`} name="priority" defaultValue={priority}>
               {PRIORITIES.map((value) => (
                 <option key={value} value={value}>
@@ -352,7 +352,7 @@ export function TicketActionPanel({
             </Select>
           </div>
           <div>
-            <Label htmlFor={`priority-reason-${ticketId}`}>Reason</Label>
+            <Label htmlFor={`priority-reason-${ticketId}`} required>Reason</Label>
             <Input id={`priority-reason-${ticketId}`} name="reason" required minLength={3} />
           </div>
         </DialogAction>
@@ -367,7 +367,7 @@ export function TicketActionPanel({
           submitLabel={t("escalate")}
         >
           <div>
-            <Label htmlFor={`escalate-${ticketId}`}>Escalation note</Label>
+            <Label htmlFor={`escalate-${ticketId}`} required>Escalation note</Label>
             <Textarea id={`escalate-${ticketId}`} name="note" required minLength={5} rows={3} />
           </div>
         </DialogAction>

@@ -303,7 +303,7 @@ export function AssetActionPanel({
             </Select>
           </div>
           <div>
-            <Label htmlFor={`transfer-reason-${assetId}`}>{t("transferReason")}</Label>
+            <Label htmlFor={`transfer-reason-${assetId}`} required>{t("transferReason")}</Label>
             <Textarea id={`transfer-reason-${assetId}`} name="reason" required minLength={5} rows={3} maxLength={1000} />
           </div>
           <div>
@@ -324,7 +324,7 @@ export function AssetActionPanel({
         >
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <Label htmlFor={`maint-type-${assetId}`}>{t("maintenanceType")}</Label>
+              <Label htmlFor={`maint-type-${assetId}`} required>{t("maintenanceType")}</Label>
               <Select id={`maint-type-${assetId}`} name="type" defaultValue="CORRECTIVE">
                 {MAINTENANCE_TYPES.map((type) => (
                   <option key={type} value={type}>
@@ -339,7 +339,7 @@ export function AssetActionPanel({
             </div>
           </div>
           <div>
-            <Label htmlFor={`maint-problem-${assetId}`}>{t("problemDescription")}</Label>
+            <Label htmlFor={`maint-problem-${assetId}`} required>{t("problemDescription")}</Label>
             <Textarea id={`maint-problem-${assetId}`} name="problemDescription" required minLength={5} rows={3} maxLength={2000} />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -395,7 +395,7 @@ export function AssetActionPanel({
           submitLabel={tc("save")}
         >
           <div>
-            <Label htmlFor={`status-select-${assetId}`}>{t("status")}</Label>
+            <Label htmlFor={`status-select-${assetId}`} required>{t("status")}</Label>
             <Select id={`status-select-${assetId}`} name="status" defaultValue={transitions[0]}>
               {transitions.map((value) => (
                 <option key={value} value={value}>
@@ -424,7 +424,7 @@ export function AssetActionPanel({
           danger
         >
           <div>
-            <Label htmlFor={`dispose-reason-${assetId}`}>{t("disposalReason")}</Label>
+            <Label htmlFor={`dispose-reason-${assetId}`} required>{t("disposalReason")}</Label>
             <Textarea id={`dispose-reason-${assetId}`} name="reason" required minLength={5} rows={3} maxLength={1000} />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">

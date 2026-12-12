@@ -64,7 +64,7 @@ export function LoginForm({
         ) : null}
 
         <div className="space-y-1.5">
-          <Label htmlFor="email">{t("email")}</Label>
+          <Label htmlFor="email" required>{t("email")}</Label>
           <div className="relative">
             <Mail className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted" />
             <Input
@@ -85,7 +85,7 @@ export function LoginForm({
 
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <Label htmlFor="password">{t("password")}</Label>
+            <Label htmlFor="password" required>{t("password")}</Label>
             <Link href="/forgot-password" className="text-[11px] font-medium text-primary hover:underline">
               {t("forgotPassword")}
             </Link>

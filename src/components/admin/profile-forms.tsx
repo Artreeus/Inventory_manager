@@ -38,7 +38,7 @@ export function ProfileUpdateForm({
     <form action={handleSubmit} className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
-          <Label htmlFor="prof-name">Name</Label>
+          <Label htmlFor="prof-name" required>Name</Label>
           <Input id="prof-name" name="name" defaultValue={name} required />
         </div>
         <div className="space-y-1">
@@ -54,7 +54,7 @@ export function ProfileUpdateForm({
           </Select>
         </div>
         <div className="space-y-1">
-          <Label htmlFor="prof-tz">Timezone</Label>
+          <Label htmlFor="prof-tz" required>Timezone</Label>
           <Input id="prof-tz" name="timezone" defaultValue={timezone} required />
         </div>
       </div>
@@ -94,18 +94,18 @@ export function ChangePasswordForm() {
         <p className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">{state.message}</p>
       ) : null}
       <div className="space-y-1">
-        <Label htmlFor="cp-current">{t("currentPassword")}</Label>
+        <Label htmlFor="cp-current" required>{t("currentPassword")}</Label>
         <Input id="cp-current" name="currentPassword" type="password" required />
         {state?.fieldErrors?.currentPassword ? <p className="text-[11px] text-critical">{state.fieldErrors.currentPassword[0]}</p> : null}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
-          <Label htmlFor="cp-new">{t("newPassword")}</Label>
+          <Label htmlFor="cp-new" required>{t("newPassword")}</Label>
           <Input id="cp-new" name="password" type="password" minLength={10} required />
           {state?.fieldErrors?.password ? <p className="text-[11px] text-critical">{state.fieldErrors.password[0]}</p> : null}
         </div>
         <div className="space-y-1">
-          <Label htmlFor="cp-confirm">{t("confirmPassword")}</Label>
+          <Label htmlFor="cp-confirm" required>{t("confirmPassword")}</Label>
           <Input id="cp-confirm" name="confirmPassword" type="password" minLength={10} required />
           {state?.fieldErrors?.confirmPassword ? <p className="text-[11px] text-critical">{state.fieldErrors.confirmPassword[0]}</p> : null}
         </div>

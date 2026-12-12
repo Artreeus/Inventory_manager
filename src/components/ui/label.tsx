@@ -4,13 +4,20 @@ import { cn } from "@/lib/utils";
 
 export const Label = React.forwardRef<
   React.ComponentRef<typeof LabelPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>
->(({ className, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root> & { required?: boolean }
+>(({ className, required, children, ...props }, ref) => (
   <LabelPrimitive.Root
     ref={ref}
-    className={cn("text-[12px] font-medium leading-none text-[#344054]", className)}
+    className={cn("text-[12px] font-medium leading-none text-[#344054] dark:text-slate-300", className)}
     {...props}
-  />
+  >
+    {children}
+    {required ? (
+      <span aria-hidden="true" title="Required" className="ml-0.5 font-semibold text-critical">
+        *
+      </span>
+    ) : null}
+  </LabelPrimitive.Root>
 ));
 Label.displayName = "Label";
 
@@ -36,9 +43,8 @@ export function Field({
     <div className={cn("space-y-1.5", className)}>
       {label ? (
         <div className="flex items-baseline justify-between gap-2">
-          <Label htmlFor={htmlFor}>
+          <Label htmlFor={htmlFor} required={required}>
             {label}
-            {required ? <span className="ml-0.5 text-critical">*</span> : null}
           </Label>
           {hint ? <span className="text-[11px] text-muted">{hint}</span> : null}
         </div>

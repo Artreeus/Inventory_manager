@@ -222,19 +222,19 @@ function CategoryDialog({
               <p className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">{state.message}</p>
             ) : null}
             <div>
-              <Label htmlFor={`name-${kind}`}>Name</Label>
+              <Label htmlFor={`name-${kind}`} required>Name</Label>
               <Input id={`name-${kind}`} name="name" required minLength={2} maxLength={100} defaultValue={category?.name} />
               {errors.name ? <p className="mt-1 text-[11px] text-critical">{errors.name[0]}</p> : null}
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <Label htmlFor={`code-${kind}`}>Code</Label>
+                <Label htmlFor={`code-${kind}`} required>Code</Label>
                 <Input id={`code-${kind}`} name="code" required defaultValue={category?.code} placeholder="LAPTOP" />
                 {errors.code ? <p className="mt-1 text-[11px] text-critical">{errors.code[0]}</p> : null}
               </div>
               {isAsset ? (
                 <div>
-                  <Label htmlFor="prefix">Asset prefix</Label>
+                  <Label htmlFor="prefix" required>Asset prefix</Label>
                   <Input id="prefix" name="prefix" required maxLength={8} defaultValue={assetCategory?.prefix ?? undefined} placeholder="LAP" />
                   {errors.prefix ? <p className="mt-1 text-[11px] text-critical">{errors.prefix[0]}</p> : null}
                 </div>

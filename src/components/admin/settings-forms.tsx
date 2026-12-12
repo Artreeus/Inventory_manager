@@ -57,7 +57,7 @@ export function OrganisationSettingsForm({
     <form action={handleSubmit} className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
-          <Label htmlFor="org-name">{t("organisationName")}</Label>
+          <Label htmlFor="org-name" required>{t("organisationName")}</Label>
           <Input id="org-name" name="name" defaultValue={organisation?.name ?? ""} required />
         </div>
         <div className="space-y-1">
@@ -77,7 +77,7 @@ export function OrganisationSettingsForm({
           <Input id="org-addr" name="address" defaultValue={organisation?.address ?? ""} />
         </div>
         <div className="space-y-1">
-          <Label htmlFor="org-tz">{t("timezone")}</Label>
+          <Label htmlFor="org-tz" required>{t("timezone")}</Label>
           <Input id="org-tz" name="timezone" defaultValue={organisation?.timezone ?? "Asia/Dhaka"} required />
         </div>
         <div className="space-y-1">
@@ -92,19 +92,19 @@ export function OrganisationSettingsForm({
 
       <div className="grid gap-3 border-t border-border pt-4 sm:grid-cols-4">
         <div className="space-y-1">
-          <Label htmlFor="set-asset-prefix">{t("assetPrefix")}</Label>
+          <Label htmlFor="set-asset-prefix" required>{t("assetPrefix")}</Label>
           <Input id="set-asset-prefix" name="assetPrefix" defaultValue={assetPrefix} required />
         </div>
         <div className="space-y-1">
-          <Label htmlFor="set-ticket-prefix">{t("ticketPrefix")}</Label>
+          <Label htmlFor="set-ticket-prefix" required>{t("ticketPrefix")}</Label>
           <Input id="set-ticket-prefix" name="ticketPrefix" defaultValue={ticketPrefix} required />
         </div>
         <div className="space-y-1">
-          <Label htmlFor="set-max-mb">{t("maxUpload")}</Label>
+          <Label htmlFor="set-max-mb" required>{t("maxUpload")}</Label>
           <Input id="set-max-mb" name="maxUploadMb" type="number" min={1} max={uploadCeilingMb} defaultValue={maxUploadMb} required />
         </div>
         <div className="space-y-1">
-          <Label htmlFor="set-autoclose">{t("autoClose")}</Label>
+          <Label htmlFor="set-autoclose" required>{t("autoClose")}</Label>
           <Input id="set-autoclose" name="autoCloseDays" type="number" min={1} max={60} defaultValue={autoCloseDays} required />
         </div>
       </div>
@@ -112,11 +112,11 @@ export function OrganisationSettingsForm({
       <div className="space-y-3 border-t border-border pt-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1">
-            <Label htmlFor="wh-start">{t("workingHours")} · {t("start")}</Label>
+            <Label htmlFor="wh-start" required>{t("workingHours")} · {t("start")}</Label>
             <Input id="wh-start" name="workingHoursStart" type="time" defaultValue={workingHours.start} required />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="wh-end">{t("workingHours")} · {t("end")}</Label>
+            <Label htmlFor="wh-end" required>{t("workingHours")} · {t("end")}</Label>
             <Input id="wh-end" name="workingHoursEnd" type="time" defaultValue={workingHours.end} required />
           </div>
         </div>
@@ -175,11 +175,11 @@ export function SlaPolicyRow({
       <input type="hidden" name="priority" value={policy.priority} />
       <div className="text-[12.5px] font-semibold text-foreground">{tp(policy.priority)}</div>
       <div className="space-y-1">
-        <Label className="text-[11px]">{t("responseTarget")}</Label>
+        <Label className="text-[11px]" required>{t("responseTarget")}</Label>
         <Input name="responseMinutes" type="number" min={1} defaultValue={policy.responseMinutes} className="h-8 text-xs" required />
       </div>
       <div className="space-y-1">
-        <Label className="text-[11px]">{t("resolutionTarget")}</Label>
+        <Label className="text-[11px]" required>{t("resolutionTarget")}</Label>
         <Input name="resolutionMinutes" type="number" min={1} defaultValue={policy.resolutionMinutes} className="h-8 text-xs" required />
       </div>
       <label className="flex items-center gap-1.5 pb-1.5 text-xs">
@@ -225,11 +225,11 @@ export function HolidaysManager({
     <div className="space-y-4">
       <form action={handleAdd} className="flex flex-wrap items-end gap-2">
         <div className="min-w-[180px] flex-1 space-y-1">
-          <Label htmlFor="hol-name">{t("holidayName")}</Label>
+          <Label htmlFor="hol-name" required>{t("holidayName")}</Label>
           <Input id="hol-name" name="name" placeholder="Independence Day" className="h-8 text-xs" required />
         </div>
         <div className="space-y-1">
-          <Label htmlFor="hol-date">{t("holidayDate")}</Label>
+          <Label htmlFor="hol-date" required>{t("holidayDate")}</Label>
           <Input id="hol-date" name="date" type="date" className="h-8 text-xs" required />
         </div>
         <label className="flex items-center gap-1.5 pb-1.5 text-xs">

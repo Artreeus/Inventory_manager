@@ -34,7 +34,7 @@ export function ForgotForm() {
             </div>
           ) : null}
           <div className="space-y-1.5">
-            <Label htmlFor="email">{t("email")}</Label>
+            <Label htmlFor="email" required>{t("email")}</Label>
             <Input id="email" name="email" type="email" autoComplete="username" required aria-invalid={Boolean(state?.fieldErrors?.email)} />
             {state?.fieldErrors?.email ? <p className="text-[11px] text-critical">{state.fieldErrors.email[0]}</p> : null}
           </div>

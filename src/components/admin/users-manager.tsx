@@ -87,12 +87,12 @@ export function UserFormDialog({
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor={`u-name-${user?.id ?? "new"}`}>{t("name")}</Label>
+                <Label htmlFor={`u-name-${user?.id ?? "new"}`} required>{t("name")}</Label>
                 <Input id={`u-name-${user?.id ?? "new"}`} name="name" defaultValue={user?.name ?? ""} required />
                 {state?.fieldErrors?.name ? <p className="text-[11px] text-critical">{state.fieldErrors.name[0]}</p> : null}
               </div>
               <div className="space-y-1">
-                <Label htmlFor={`u-email-${user?.id ?? "new"}`}>{t("email")}</Label>
+                <Label htmlFor={`u-email-${user?.id ?? "new"}`} required>{t("email")}</Label>
                 <Input id={`u-email-${user?.id ?? "new"}`} name="email" type="email" defaultValue={user?.email ?? ""} required />
                 {state?.fieldErrors?.email ? <p className="text-[11px] text-critical">{state.fieldErrors.email[0]}</p> : null}
               </div>
@@ -100,7 +100,7 @@ export function UserFormDialog({
 
             {!user ? (
               <div className="space-y-1">
-                <Label htmlFor="u-pass-new">{t("temporaryPassword")}</Label>
+                <Label htmlFor="u-pass-new" required>{t("temporaryPassword")}</Label>
                 <Input id="u-pass-new" name="password" type="password" minLength={10} required />
                 {state?.fieldErrors?.password ? <p className="text-[11px] text-critical">{state.fieldErrors.password[0]}</p> : null}
               </div>
@@ -116,7 +116,7 @@ export function UserFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label>{t("roles")}</Label>
+              <Label required>{t("roles")}</Label>
               <div className="grid gap-2 rounded-md border border-border bg-surface-muted/50 p-3 sm:grid-cols-2">
                 {ROLE_DEFINITIONS.map((role) => (
                   <label key={role.key} className="flex items-start gap-2 text-xs">

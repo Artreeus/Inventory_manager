@@ -43,7 +43,7 @@ export function ResetForm({ token }: { token: string }) {
           </div>
         ) : null}
         <div className="space-y-1.5">
-          <Label htmlFor="password">{t("newPassword")}</Label>
+          <Label htmlFor="password" required>{t("newPassword")}</Label>
           <div className="relative">
             <Input id="password" name="password" type={show ? "text" : "password"} autoComplete="new-password" required className="pr-9" />
             <button type="button" className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted" onClick={() => setShow((v) => !v)} aria-label="Toggle password">
@@ -53,7 +53,7 @@ export function ResetForm({ token }: { token: string }) {
           {state?.fieldErrors?.password ? <p className="text-[11px] text-critical">{state.fieldErrors.password[0]}</p> : null}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="confirmPassword">{t("confirmPassword")}</Label>
+          <Label htmlFor="confirmPassword" required>{t("confirmPassword")}</Label>
           <Input id="confirmPassword" name="confirmPassword" type={show ? "text" : "password"} autoComplete="new-password" required />
           {state?.fieldErrors?.confirmPassword ? <p className="text-[11px] text-critical">{state.fieldErrors.confirmPassword[0]}</p> : null}
         </div>

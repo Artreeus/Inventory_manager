@@ -77,12 +77,12 @@ export function WingDialog({
             ) : null}
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor={`wing-name-${wing?.id ?? "new"}`}>{t("name")}</Label>
+                <Label htmlFor={`wing-name-${wing?.id ?? "new"}`} required>{t("name")}</Label>
                 <Input id={`wing-name-${wing?.id ?? "new"}`} name="name" defaultValue={wing?.name ?? ""} required />
                 {state?.fieldErrors?.name ? <p className="text-[11px] text-critical">{state.fieldErrors.name[0]}</p> : null}
               </div>
               <div className="space-y-1">
-                <Label htmlFor={`wing-code-${wing?.id ?? "new"}`}>{t("code")}</Label>
+                <Label htmlFor={`wing-code-${wing?.id ?? "new"}`} required>{t("code")}</Label>
                 <Input id={`wing-code-${wing?.id ?? "new"}`} name="code" defaultValue={wing?.code ?? ""} placeholder="W08" required />
                 {state?.fieldErrors?.code ? <p className="text-[11px] text-critical">{state.fieldErrors.code[0]}</p> : null}
               </div>
@@ -141,7 +141,7 @@ export function DepartmentDialog({
               <p className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">{state.message}</p>
             ) : null}
             <div className="space-y-1">
-              <Label htmlFor={`dept-wing-${department?.id ?? "new"}`}>{t("wing")}</Label>
+              <Label htmlFor={`dept-wing-${department?.id ?? "new"}`} required>{t("wing")}</Label>
               <Select id={`dept-wing-${department?.id ?? "new"}`} name="wingId" defaultValue={department?.wingId ?? wings[0]?.id ?? ""} required>
                 {wings.map((wing) => (
                   <option key={wing.id} value={wing.id}>
@@ -152,12 +152,12 @@ export function DepartmentDialog({
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor={`dept-name-${department?.id ?? "new"}`}>{t("name")}</Label>
+                <Label htmlFor={`dept-name-${department?.id ?? "new"}`} required>{t("name")}</Label>
                 <Input id={`dept-name-${department?.id ?? "new"}`} name="name" defaultValue={department?.name ?? ""} required />
                 {state?.fieldErrors?.name ? <p className="text-[11px] text-critical">{state.fieldErrors.name[0]}</p> : null}
               </div>
               <div className="space-y-1">
-                <Label htmlFor={`dept-code-${department?.id ?? "new"}`}>{t("code")}</Label>
+                <Label htmlFor={`dept-code-${department?.id ?? "new"}`} required>{t("code")}</Label>
                 <Input id={`dept-code-${department?.id ?? "new"}`} name="code" defaultValue={department?.code ?? ""} placeholder="FIN-ACC" required />
                 {state?.fieldErrors?.code ? <p className="text-[11px] text-critical">{state.fieldErrors.code[0]}</p> : null}
               </div>
@@ -212,7 +212,7 @@ export function RoomDialog({
               <p className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">{state.message}</p>
             ) : null}
             <div className="space-y-1">
-              <Label htmlFor={`room-dept-${room?.id ?? "new"}`}>{t("department")}</Label>
+              <Label htmlFor={`room-dept-${room?.id ?? "new"}`} required>{t("department")}</Label>
               <Select id={`room-dept-${room?.id ?? "new"}`} name="departmentId" defaultValue={room?.departmentId ?? departments[0]?.id ?? ""} required>
                 {departments.map((dept) => (
                   <option key={dept.id} value={dept.id}>
@@ -223,12 +223,12 @@ export function RoomDialog({
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor={`room-num-${room?.id ?? "new"}`}>{t("room")}</Label>
+                <Label htmlFor={`room-num-${room?.id ?? "new"}`} required>{t("room")}</Label>
                 <Input id={`room-num-${room?.id ?? "new"}`} name="number" defaultValue={room?.number ?? ""} placeholder="304" required />
                 {state?.fieldErrors?.number ? <p className="text-[11px] text-critical">{state.fieldErrors.number[0]}</p> : null}
               </div>
               <div className="space-y-1">
-                <Label htmlFor={`room-name-${room?.id ?? "new"}`}>{t("name")}</Label>
+                <Label htmlFor={`room-name-${room?.id ?? "new"}`} required>{t("name")}</Label>
                 <Input id={`room-name-${room?.id ?? "new"}`} name="name" defaultValue={room?.name ?? ""} placeholder="Accounts Bay" required />
                 {state?.fieldErrors?.name ? <p className="text-[11px] text-critical">{state.fieldErrors.name[0]}</p> : null}
               </div>

@@ -112,17 +112,17 @@ export function EmployeeFormDialog({
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor={`emp-name-${employee?.id ?? "new"}`}>{t("name")}</Label>
+                <Label htmlFor={`emp-name-${employee?.id ?? "new"}`} required>{t("name")}</Label>
                 <Input id={`emp-name-${employee?.id ?? "new"}`} name="name" defaultValue={employee?.user.name ?? ""} required />
                 {state?.fieldErrors?.name ? <p className="text-[11px] text-critical">{state.fieldErrors.name[0]}</p> : null}
               </div>
               <div className="space-y-1">
-                <Label htmlFor={`emp-code-${employee?.id ?? "new"}`}>{t("employeeCode")}</Label>
+                <Label htmlFor={`emp-code-${employee?.id ?? "new"}`} required>{t("employeeCode")}</Label>
                 <Input id={`emp-code-${employee?.id ?? "new"}`} name="employeeCode" defaultValue={employee?.employeeCode ?? ""} placeholder="EMP-0101" required />
                 {state?.fieldErrors?.employeeCode ? <p className="text-[11px] text-critical">{state.fieldErrors.employeeCode[0]}</p> : null}
               </div>
               <div className="space-y-1">
-                <Label htmlFor={`emp-email-${employee?.id ?? "new"}`}>{t("email")}</Label>
+                <Label htmlFor={`emp-email-${employee?.id ?? "new"}`} required>{t("email")}</Label>
                 <Input id={`emp-email-${employee?.id ?? "new"}`} name="email" type="email" defaultValue={employee?.user.email ?? ""} required />
                 {state?.fieldErrors?.email ? <p className="text-[11px] text-critical">{state.fieldErrors.email[0]}</p> : null}
               </div>
@@ -146,7 +146,7 @@ export function EmployeeFormDialog({
 
             {!employee ? (
               <div className="space-y-1">
-                <Label htmlFor="emp-password-new">{t("temporaryPassword")}</Label>
+                <Label htmlFor="emp-password-new" required>{t("temporaryPassword")}</Label>
                 <Input id="emp-password-new" name="password" type="password" minLength={10} required />
                 <p className="text-[11px] text-muted">{t("temporaryPasswordHint")}</p>
                 {state?.fieldErrors?.password ? <p className="text-[11px] text-critical">{state.fieldErrors.password[0]}</p> : null}
@@ -155,7 +155,7 @@ export function EmployeeFormDialog({
 
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="space-y-1">
-                <Label htmlFor={`emp-wing-${employee?.id ?? "new"}`}>{t("wing")}</Label>
+                <Label htmlFor={`emp-wing-${employee?.id ?? "new"}`} required>{t("wing")}</Label>
                 <Select
                   id={`emp-wing-${employee?.id ?? "new"}`}
                   name="wingId"
@@ -171,7 +171,7 @@ export function EmployeeFormDialog({
                 </Select>
               </div>
               <div className="space-y-1">
-                <Label htmlFor={`emp-dept-${employee?.id ?? "new"}`}>{t("department")}</Label>
+                <Label htmlFor={`emp-dept-${employee?.id ?? "new"}`} required>{t("department")}</Label>
                 <Select
                   id={`emp-dept-${employee?.id ?? "new"}`}
                   name="departmentId"
@@ -200,7 +200,7 @@ export function EmployeeFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label>{t("roles")}</Label>
+              <Label required>{t("roles")}</Label>
               <div className="grid gap-2 rounded-md border border-border bg-surface-muted/50 p-3 sm:grid-cols-2">
                 {ROLE_DEFINITIONS.map((role) => (
                   <label key={role.key} className="flex items-start gap-2 text-xs">
@@ -278,7 +278,7 @@ export function EmployeeTransferDialog({
               <p className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">{state.message}</p>
             ) : null}
             <div className="space-y-1">
-              <Label htmlFor="tr-wing">{t("wing")}</Label>
+              <Label htmlFor="tr-wing" required>{t("wing")}</Label>
               <Select id="tr-wing" name="toWingId" value={wingId} onChange={(e) => handleWingChange(e.target.value)} required>
                 {wings.map((wing) => (
                   <option key={wing.id} value={wing.id}>
@@ -288,7 +288,7 @@ export function EmployeeTransferDialog({
               </Select>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="tr-dept">{t("department")}</Label>
+              <Label htmlFor="tr-dept" required>{t("department")}</Label>
               <Select id="tr-dept" name="toDepartmentId" value={departmentId} onChange={(e) => setDepartmentId(e.target.value)} required>
                 {visibleDepartments.map((dept) => (
                   <option key={dept.id} value={dept.id}>
@@ -309,7 +309,7 @@ export function EmployeeTransferDialog({
               </Select>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="tr-reason">{t("transferReason")}</Label>
+              <Label htmlFor="tr-reason" required>{t("transferReason")}</Label>
               <Textarea id="tr-reason" name="reason" rows={3} minLength={5} required />
               {state?.fieldErrors?.reason ? <p className="text-[11px] text-critical">{state.fieldErrors.reason[0]}</p> : null}
             </div>
