@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b374f"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <ellipse cx="320" cy="322" rx="190" ry="26" fill="url(#shadow)"/>
+  
+    <!-- Unibody silver lid -->
+    <rect x="168" y="82" width="304" height="188" rx="14" fill="url(#silver)" stroke="#e2e8f0" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="175" y="89" width="290" height="174" rx="9" fill="#0b1120"/>
+    <rect x="182" y="96" width="276" height="158" rx="5" fill="url(#screen)"/>
+    <!-- Notch -->
+    <path d="M294 96 H346 V103 C346 105.5 344 107 341 107 H299 C296 107 294 105.5 294 103 Z" fill="#0b1120"/>
+    <!-- Abstract macOS wave -->
+    <path d="M182 214 C236 168 292 238 352 178 C392 138 430 154 458 144 V254 H182 Z" fill="#6366f1" fill-opacity="0.32"/>
+    <path d="M182 234 C244 196 312 246 376 196 C410 170 436 178 458 172 V254 H182 Z" fill="#38bdf8" fill-opacity="0.28"/>
+    <!-- Slim aluminum base -->
+    <path d="M132 270 H508 C512 270 515 273 515 277 V282 C515 290 508 296 500 296 H140 C132 296 125 290 125 282 V277 C125 273 128 270 132 270 Z" fill="url(#silver)"/>
+    <rect x="278" y="270" width="84" height="6" rx="3" fill="#475569"/>
+    <line x1="140" y1="286" x2="500" y2="286" stroke="#f8fafc" stroke-opacity="0.35" stroke-width="1.2"/>
+    
+</svg>

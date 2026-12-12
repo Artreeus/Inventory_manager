@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b374f"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <ellipse cx="320" cy="322" rx="190" ry="26" fill="url(#shadow)"/>
+  
+    <!-- Portable External Drive -->
+    <rect x="210" y="84" width="220" height="216" rx="20" fill="url(#chassis)" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="226" y="100" width="188" height="184" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <!-- Diagonal brushed lines -->
+    <path d="M248 264 L392 120" stroke="#10b981" stroke-opacity="0.22" stroke-width="24" stroke-linecap="round"/>
+    <path d="M286 264 L392 158" stroke="#06b6d4" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
+    <!-- Platter ring icon -->
+    <circle cx="320" cy="192" r="44" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="320" cy="192" r="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+    <!-- Activity LED -->
+    <rect x="298" y="264" width="44" height="5" rx="2.5" fill="#10b981"/>
+    
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#fbbf24" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b374f"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <ellipse cx="320" cy="322" rx="190" ry="26" fill="url(#shadow)"/>
+  
+    <!-- Soft projection light cone -->
+    <polygon points="396,174 584,116 584,264 396,226" fill="#38bdf8" fill-opacity="0.1"/>
+    <!-- Projector body -->
+    <rect x="132" y="138" width="322" height="122" rx="18" fill="url(#silver)" stroke="#f8fafc" stroke-opacity="0.5" stroke-width="2"/>
+    <rect x="144" y="148" width="298" height="102" rx="12" fill="url(#chassis)"/>
+    <!-- Cooling vents left -->
+    <g stroke="#475569" stroke-width="3" stroke-linecap="round">
+      <line x1="168" y1="170" x2="256" y2="170"/>
+      <line x1="168" y1="184" x2="256" y2="184"/>
+      <line x1="168" y1="198" x2="256" y2="198"/>
+      <line x1="168" y1="212" x2="256" y2="212"/>
+      <line x1="168" y1="226" x2="256" y2="226"/>
+    </g>
+    <!-- Glass projection lens -->
+    <circle cx="364" cy="199" r="42" fill="#090d16" stroke="#94a3b8" stroke-width="4"/>
+    <circle cx="364" cy="199" r="30" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2.5"/>
+    <circle cx="364" cy="199" r="16" fill="#38bdf8" fill-opacity="0.35"/>
+    <circle cx="354" cy="189" r="6" fill="#f8fafc" fill-opacity="0.65"/>
+    <!-- Status LED -->
+    <circle cx="288" cy="166" r="4" fill="#34d399"/>
+    <circle cx="304" cy="166" r="4" fill="#fb923c"/>
+    <!-- Feet -->
+    <rect x="164" y="260" width="34" height="10" rx="4" fill="#334155"/>
+    <rect x="388" y="260" width="34" height="10" rx="4" fill="#334155"/>
+    
+</svg>

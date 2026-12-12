@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#6382ff" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#94a3b8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b374f"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6382ff" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <ellipse cx="320" cy="322" rx="190" ry="26" fill="url(#shadow)"/>
+  
+    <!-- 12U Network Cabinet -->
+    <rect x="206" y="58" width="228" height="260" rx="10" fill="url(#chassis)" stroke="#64748b" stroke-opacity="0.6" stroke-width="2"/>
+    <!-- Glass door frame -->
+    <rect x="222" y="72" width="196" height="232" rx="6" fill="#090d16" stroke="#475569" stroke-width="1.5"/>
+    <!-- Mounted rack equipment inside -->
+    
+      <rect x="234" y="88" width="172" height="26" rx="3" fill="#1e293b" stroke="#334155"/>
+      <circle cx="248" cy="101" r="3" fill="#34d399"/>
+      <circle cx="260" cy="101" r="3" fill="#34d399"/>
+      <rect x="278" y="97" width="114" height="8" rx="2" fill="#0f172a"/>
+    
+      <rect x="234" y="124" width="172" height="26" rx="3" fill="#1e293b" stroke="#334155"/>
+      <circle cx="248" cy="137" r="3" fill="#38bdf8"/>
+      <circle cx="260" cy="137" r="3" fill="#34d399"/>
+      <rect x="278" y="133" width="114" height="8" rx="2" fill="#0f172a"/>
+    
+      <rect x="234" y="160" width="172" height="26" rx="3" fill="#1e293b" stroke="#334155"/>
+      <circle cx="248" cy="173" r="3" fill="#34d399"/>
+      <circle cx="260" cy="173" r="3" fill="#fbbf24"/>
+      <rect x="278" y="169" width="114" height="8" rx="2" fill="#0f172a"/>
+    
+      <rect x="234" y="196" width="172" height="26" rx="3" fill="#1e293b" stroke="#334155"/>
+      <circle cx="248" cy="209" r="3" fill="#38bdf8"/>
+      <circle cx="260" cy="209" r="3" fill="#34d399"/>
+      <rect x="278" y="205" width="114" height="8" rx="2" fill="#0f172a"/>
+    
+      <rect x="234" y="232" width="172" height="26" rx="3" fill="#1e293b" stroke="#334155"/>
+      <circle cx="248" cy="245" r="3" fill="#34d399"/>
+      <circle cx="260" cy="245" r="3" fill="#34d399"/>
+      <rect x="278" y="241" width="114" height="8" rx="2" fill="#0f172a"/>
+    
+      <rect x="234" y="266" width="172" height="26" rx="3" fill="#1e293b" stroke="#334155"/>
+      <circle cx="248" cy="279" r="3" fill="#38bdf8"/>
+      <circle cx="260" cy="279" r="3" fill="#34d399"/>
+      <rect x="278" y="275" width="114" height="8" rx="2" fill="#0f172a"/>
+    
+    <!-- Subtle diagonal glass reflection -->
+    <path d="M236 74 L318 74 L224 210 L224 128 Z" fill="#ffffff" fill-opacity="0.045"/>
+    
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b374f"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <ellipse cx="320" cy="322" rx="190" ry="26" fill="url(#shadow)"/>
+  
+    <!-- Lid -->
+    <rect x="172" y="84" width="296" height="184" rx="12" fill="url(#chassis)" stroke="#64748b" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="184" y="96" width="272" height="158" rx="6" fill="url(#screen)"/>
+    <!-- Camera dot -->
+    <circle cx="320" cy="90" r="2.2" fill="#94a3b8"/>
+    <!-- Screen UI -->
+    <rect x="200" y="112" width="110" height="58" rx="5" fill="#0f172a" fill-opacity="0.45"/>
+    <rect x="320" y="112" width="120" height="58" rx="5" fill="#38bdf8" fill-opacity="0.18"/>
+    <rect x="200" y="180" width="240" height="58" rx="5" fill="#0f172a" fill-opacity="0.4"/>
+    <circle cx="222" cy="141" r="14" stroke="#38bdf8" stroke-width="4" stroke-dasharray="60 30"/>
+    <rect x="248" y="130" width="48" height="6" rx="3" fill="#e2e8f0" fill-opacity="0.6"/>
+    <rect x="248" y="144" width="34" height="5" rx="2.5" fill="#94a3b8" fill-opacity="0.5"/>
+    <path d="M216 224 L252 206 L288 214 L334 192 L378 202 L424 188" stroke="#6382ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Base deck -->
+    <path d="M142 268 H498 L516 294 C518 298 515 304 509 304 H131 C125 304 122 298 124 294 Z" fill="url(#metal)" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="1.5"/>
+    <!-- Notch & Trackpad -->
+    <rect x="284" y="268" width="72" height="5" rx="2.5" fill="#0f172a" fill-opacity="0.55"/>
+    <rect x="276" y="282" width="88" height="12" rx="3" fill="#0f172a" fill-opacity="0.35"/>
+    <rect x="174" y="274" width="292" height="5" rx="2" fill="#0f172a" fill-opacity="0.28"/>
+    
+</svg>

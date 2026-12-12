@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
-import { Check, ChevronsUpDown, Search } from "lucide-react";
+import { Check, ChevronsUpDown, Plus, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type ComboboxOption = { value: string; label: string; hint?: string };
@@ -17,6 +17,9 @@ export function Combobox({
   disabled,
   required,
   id,
+  allowCustom = false,
+  customLabel,
+  clearable = false,
   onChange,
 }: {
   name: string;
@@ -28,6 +31,9 @@ export function Combobox({
   disabled?: boolean;
   required?: boolean;
   id?: string;
+  allowCustom?: boolean;
+  customLabel?: (query: string) => string;
+  clearable?: boolean;
   onChange?: (value: string) => void;
 }) {
   const [open, setOpen] = React.useState(false);
@@ -40,12 +46,21 @@ export function Combobox({
     setValue(defaultValue);
   }
 
-  const selected = options.find((option) => option.value === value);
+  const selected = options.find((option) => option.value.toLowerCase() === value.toLowerCase());
+  const displayLabel = selected?.label ?? (allowCustom && value ? value : undefined);
+  const trimmedQuery = query.trim();
+
   const filtered = React.useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = trimmedQuery.toLowerCase();
     if (!q) return options;
     return options.filter((o) => `${o.label} ${o.hint ?? ""}`.toLowerCase().includes(q));
-  }, [options, query]);
+  }, [options, trimmedQuery]);
+
+  const hasExactMatch = React.useMemo(() => {
+    if (!trimmedQuery) return true;
+    const q = trimmedQuery.toLowerCase();
+    return options.some((o) => o.value.toLowerCase() === q || o.label.toLowerCase() === q);
+  }, [options, trimmedQuery]);
 
   function choose(next: string) {
     setValue(next);
@@ -65,11 +80,35 @@ export function Combobox({
             disabled={disabled}
             className={cn(
               "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border-strong bg-surface px-3 text-left text-[13px] shadow-xs transition-colors focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/15 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-70",
-              !selected && "text-[#98a2b3]",
+              !displayLabel && "text-[#98a2b3]",
             )}
           >
-            <span className="truncate">{selected?.label ?? placeholder}</span>
-            <ChevronsUpDown className="size-3.5 shrink-0 text-muted" />
+            <span className="truncate">{displayLabel ?? placeholder}</span>
+            <span className="flex shrink-0 items-center gap-1">
+              {clearable && value && !disabled ? (
+                <span
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Clear selection"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    choose("");
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      choose("");
+                    }
+                  }}
+                  className="inline-flex size-4 items-center justify-center rounded text-muted hover:bg-surface-muted hover:text-foreground"
+                >
+                  <X className="size-3" />
+                </span>
+              ) : null}
+              <ChevronsUpDown className="size-3.5 text-muted" />
+            </span>
           </button>
         </PopoverPrimitive.Trigger>
         <PopoverPrimitive.Portal>
@@ -84,13 +123,33 @@ export function Combobox({
                 autoFocus
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && allowCustom && trimmedQuery && !hasExactMatch && filtered.length === 0) {
+                    event.preventDefault();
+                    choose(trimmedQuery);
+                  }
+                }}
                 placeholder={searchPlaceholder}
                 className="h-6 w-full bg-transparent text-[13px] outline-none placeholder:text-[#98a2b3]"
               />
             </div>
             <div className="max-h-64 overflow-y-auto p-1">
+              {allowCustom && trimmedQuery && !hasExactMatch ? (
+                <button
+                  type="button"
+                  onClick={() => choose(trimmedQuery)}
+                  className="mb-1 flex w-full items-center gap-2 rounded-md border border-primary/25 bg-primary/5 px-2 py-1.5 text-left text-[12.5px] font-medium text-primary transition-colors hover:bg-primary/10"
+                >
+                  <Plus className="size-3.5 shrink-0" />
+                  <span className="truncate">
+                    {customLabel ? customLabel(trimmedQuery) : `Use "${trimmedQuery}"`}
+                  </span>
+                </button>
+              ) : null}
               {filtered.length === 0 ? (
-                <p className="px-2.5 py-3 text-xs text-muted">{emptyText}</p>
+                allowCustom && trimmedQuery ? null : (
+                  <p className="px-2.5 py-3 text-xs text-muted">{emptyText}</p>
+                )
               ) : (
                 filtered.map((option) => (
                   <button
@@ -100,7 +159,9 @@ export function Combobox({
                     className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-surface-muted"
                   >
                     <span className="flex size-4 items-center justify-center">
-                      {value === option.value ? <Check className="size-3.5 text-primary" /> : null}
+                      {value.toLowerCase() === option.value.toLowerCase() ? (
+                        <Check className="size-3.5 text-primary" />
+                      ) : null}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate">{option.label}</span>

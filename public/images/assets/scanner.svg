@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b374f"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <ellipse cx="320" cy="322" rx="190" ry="26" fill="url(#shadow)"/>
+  
+    <!-- Angled paper input sheet -->
+    <path d="M238 148 L258 76 H382 L402 148 Z" fill="#f1f5f9"/>
+    <line x1="274" y1="98" x2="366" y2="98" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="270" y1="114" x2="352" y2="114" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+    <line x1="266" y1="130" x2="372" y2="130" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+    <!-- Scanner chassis -->
+    <rect x="172" y="146" width="296" height="104" rx="14" fill="url(#chassis)" stroke="#64748b" stroke-opacity="0.55" stroke-width="2"/>
+    <!-- Scan beam glow -->
+    <rect x="206" y="168" width="228" height="6" rx="3" fill="#e879f9"/>
+    <rect x="206" y="164" width="228" height="14" rx="7" fill="#e879f9" fill-opacity="0.22"/>
+    <!-- Touch buttons -->
+    <circle cx="428" cy="210" r="10" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="428" cy="210" r="4" fill="#38bdf8"/>
+    <!-- Front output tray -->
+    <path d="M196 250 H444 L466 292 H174 Z" fill="url(#metal)" stroke="#64748b" stroke-opacity="0.5"/>
+    <path d="M236 252 H404 L416 286 H224 Z" fill="#e2e8f0" fill-opacity="0.88"/>
+    
+</svg>

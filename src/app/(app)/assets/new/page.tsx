@@ -18,7 +18,8 @@ export default async function NewAssetPage() {
       <PageHeader title={t("newAsset")} description={t("registerSubtitle")} />
       <AssetForm
         mode="create"
-        categories={lookups.categories.map((category) => ({ id: category.id, name: category.name, prefix: category.prefix }))}
+        categories={lookups.categories.map((category) => ({ id: category.id, name: category.name, code: category.code, prefix: category.prefix }))}
+        manufacturers={lookups.manufacturers}
         wings={lookups.wings.map((wing) => ({ id: wing.id, name: wing.name }))}
         departments={lookups.departments.map((department) => ({ id: department.id, name: department.name, wingId: department.wingId }))}
         rooms={lookups.rooms.map((room) => ({ id: room.id, name: room.name, number: room.number, departmentId: room.departmentId }))}

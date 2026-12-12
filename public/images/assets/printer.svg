@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b374f"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <ellipse cx="320" cy="322" rx="190" ry="26" fill="url(#shadow)"/>
+  
+    <!-- Top input paper -->
+    <path d="M236 116 L244 74 H396 L404 116 Z" fill="#e2e8f0" fill-opacity="0.9"/>
+    <line x1="258" y1="90" x2="366" y2="90" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="258" y1="102" x2="338" y2="102" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+    <!-- Main printer body -->
+    <rect x="160" y="114" width="320" height="148" rx="16" fill="url(#chassis)" stroke="#64748b" stroke-opacity="0.55" stroke-width="2"/>
+    <!-- Upper silver accent strip -->
+    <rect x="162" y="116" width="316" height="36" rx="14" fill="url(#metal)"/>
+    <!-- Control panel & LCD -->
+    <rect x="366" y="124" width="88" height="20" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+    <rect x="374" y="129" width="40" height="10" rx="2" fill="#38bdf8" fill-opacity="0.65"/>
+    <circle cx="428" cy="134" r="3" fill="#34d399"/>
+    <circle cx="442" cy="134" r="3" fill="#94a3b8"/>
+    <!-- Output slot -->
+    <rect x="206" y="182" width="228" height="26" rx="5" fill="#090d16"/>
+    <!-- Printed sheet emerging -->
+    <path d="M226 196 H414 L424 294 H216 Z" fill="#f1f5f9"/>
+    <g stroke="#94a3b8" stroke-width="3" stroke-linecap="round">
+      <line x1="244" y1="218" x2="394" y2="218"/>
+      <line x1="244" y1="234" x2="378" y2="234"/>
+      <line x1="244" y1="250" x2="352" y2="250"/>
+      <line x1="244" y1="266" x2="324" y2="266"/>
+    </g>
+    <!-- Lower paper cassette -->
+    <rect x="188" y="262" width="264" height="36" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <rect x="286" y="274" width="68" height="10" rx="5" fill="#0f172a"/>
+    
+</svg>

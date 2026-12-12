@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#f97316" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b374f"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <ellipse cx="320" cy="322" rx="190" ry="26" fill="url(#shadow)"/>
+  
+    <!-- Tower UPS body -->
+    <rect x="236" y="64" width="168" height="248" rx="14" fill="url(#chassis)" stroke="#64748b" stroke-opacity="0.55" stroke-width="2"/>
+    <!-- Front matte bezel -->
+    <rect x="252" y="78" width="136" height="220" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <!-- LCD display panel -->
+    <rect x="270" y="96" width="100" height="58" rx="6" fill="#0b1f33" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <!-- Battery bars -->
+    <rect x="282" y="110" width="52" height="18" rx="3" stroke="#34d399" stroke-width="2"/>
+    <rect x="336" y="115" width="4" height="8" rx="1" fill="#34d399"/>
+    <rect x="286" y="114" width="10" height="10" rx="1" fill="#34d399"/>
+    <rect x="299" y="114" width="10" height="10" rx="1" fill="#34d399"/>
+    <rect x="312" y="114" width="10" height="10" rx="1" fill="#34d399"/>
+    <rect x="325" y="114" width="5" height="10" rx="1" fill="#34d399"/>
+    <!-- Status text bar -->
+    <rect x="282" y="136" width="76" height="6" rx="3" fill="#38bdf8" fill-opacity="0.55"/>
+    <!-- Power button & LEDs -->
+    <circle cx="320" cy="180" r="14" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <path d="M320 173 V181" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M315 177 A7 7 0 1 0 325 177" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="284" cy="180" r="4" fill="#34d399"/>
+    <circle cx="356" cy="180" r="4" fill="#fbbf24"/>
+    <!-- Lower ventilation louvers -->
+    <g stroke="#334155" stroke-width="3" stroke-linecap="round">
+      <line x1="274" y1="216" x2="366" y2="216"/>
+      <line x1="274" y1="228" x2="366" y2="228"/>
+      <line x1="274" y1="240" x2="366" y2="240"/>
+      <line x1="274" y1="252" x2="366" y2="252"/>
+      <line x1="274" y1="264" x2="366" y2="264"/>
+      <line x1="274" y1="276" x2="366" y2="276"/>
+    </g>
+    
+</svg>

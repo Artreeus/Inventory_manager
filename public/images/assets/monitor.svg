@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b374f"/>
+      <stop offset="100%" stop-color="#141c2e"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <ellipse cx="320" cy="322" rx="190" ry="26" fill="url(#shadow)"/>
+  
+    <!-- Ultra-slim monitor frame -->
+    <rect x="128" y="68" width="384" height="214" rx="12" fill="url(#chassis)" stroke="#64748b" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="138" y="78" width="364" height="190" rx="6" fill="url(#screen)"/>
+    <!-- Crisp dashboard cards inside monitor -->
+    <rect x="156" y="96" width="102" height="64" rx="6" fill="#0f172a" fill-opacity="0.5"/>
+    <rect x="268" y="96" width="102" height="64" rx="6" fill="#0f172a" fill-opacity="0.5"/>
+    <rect x="380" y="96" width="104" height="64" rx="6" fill="#22d3ee" fill-opacity="0.18"/>
+    <rect x="156" y="172" width="328" height="80" rx="6" fill="#0f172a" fill-opacity="0.48"/>
+    <g fill="#22d3ee" fill-opacity="0.7">
+      <rect x="176" y="218" width="22" height="22" rx="3"/>
+      <rect x="210" y="202" width="22" height="38" rx="3"/>
+      <rect x="244" y="210" width="22" height="30" rx="3"/>
+      <rect x="278" y="190" width="22" height="50" rx="3"/>
+      <rect x="312" y="198" width="22" height="42" rx="3"/>
+      <rect x="346" y="184" width="22" height="56" rx="3"/>
+      <rect x="380" y="196" width="22" height="44" rx="3"/>
+      <rect x="414" y="188" width="22" height="52" rx="3"/>
+      <rect x="448" y="206" width="22" height="34" rx="3"/>
+    </g>
+    <!-- Stand neck & base -->
+    <rect x="296" y="282" width="48" height="28" fill="url(#metal)"/>
+    <rect x="244" y="308" width="152" height="10" rx="5" fill="url(#silver)"/>
+    
+</svg>

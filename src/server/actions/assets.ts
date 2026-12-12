@@ -23,7 +23,31 @@ import {
 import { ASSET_STATUS_TRANSITIONS, type AssetStatusValue } from "@/lib/constants";
 import { toDate } from "@/lib/format";
 import { ApiError } from "@/lib/api";
+import { encodeAssetImageFile, validateAssetImageDataUrl } from "@/lib/asset-image";
+import { UploadError } from "@/lib/storage";
 import { resolveAssetLocation as locationFrom, resolveTransferDestination } from "@/server/services/asset-location";
+
+async function extractImageKeyUpdate(formData: FormData): Promise<{ provided: boolean; imageKey: string | null } | { error: string }> {
+  const removeFlag = formData.get("removeImage");
+  const imageData = formData.get("imageData");
+  const imageFile = formData.get("imageFile");
+
+  try {
+    if (typeof imageData === "string" && imageData.trim().length > 0) {
+      return { provided: true, imageKey: validateAssetImageDataUrl(imageData) };
+    }
+    if (imageFile instanceof File && imageFile.size > 0) {
+      return { provided: true, imageKey: await encodeAssetImageFile(imageFile) };
+    }
+    if (removeFlag === "true") {
+      return { provided: true, imageKey: null };
+    }
+    return { provided: false, imageKey: null };
+  } catch (err) {
+    if (err instanceof UploadError) return { error: err.message };
+    return { error: "Could not process the uploaded asset image." };
+  }
+}
 
 function prismaFailure(error: unknown, duplicateMessage = "A record with this serial number already exists."): ActionState {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
@@ -57,6 +81,9 @@ export async function createAssetAction(_prev: ActionState | undefined, formData
     assignee = { id: employee.id, userId: employee.user.id, name: employee.user.name };
   }
 
+  const imageUpdate = await extractImageKeyUpdate(formData);
+  if ("error" in imageUpdate) return failure(imageUpdate.error);
+
   let created;
   try {
     created = await prisma.$transaction(async (tx) => {
@@ -88,6 +115,7 @@ export async function createAssetAction(_prev: ActionState | undefined, formData
           macAddress: input.macAddress,
           specifications: input.specifications ? { summary: input.specifications } : undefined,
           description: input.description,
+          imageKey: imageUpdate.provided ? imageUpdate.imageKey : null,
           customFields: input.customFields as Prisma.InputJsonValue | undefined,
           createdById: user.id,
         },
@@ -155,6 +183,9 @@ export async function updateAssetAction(_prev: ActionState | undefined, formData
   const location = await locationFrom(input);
   if (!location) return failure("The selected location could not be resolved.");
 
+  const imageUpdate = await extractImageKeyUpdate(formData);
+  if ("error" in imageUpdate) return failure(imageUpdate.error);
+
   try {
     await prisma.$transaction(async (tx) => {
       const updated = await tx.asset.update({
@@ -181,6 +212,7 @@ export async function updateAssetAction(_prev: ActionState | undefined, formData
           macAddress: input.macAddress,
           specifications: input.specifications ? { summary: input.specifications } : undefined,
           description: input.description,
+          ...(imageUpdate.provided ? { imageKey: imageUpdate.imageKey } : {}),
           customFields: input.customFields as Prisma.InputJsonValue | undefined,
           updatedById: user.id,
         },

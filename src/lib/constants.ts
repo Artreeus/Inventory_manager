@@ -233,6 +233,84 @@ export const DEFAULT_ASSET_CATEGORIES = [
   { name: "Other ICT Equipment", code: "OTHER", prefix: "OTH" },
 ];
 
+export type KnownManufacturer = {
+  name: string;
+  focus: string;
+};
+
+/** Well-known ICT hardware manufacturers shown in searchable selectors and filters. */
+export const WELL_KNOWN_MANUFACTURERS: readonly KnownManufacturer[] = [
+  { name: "Dell", focus: "Desktops, Laptops, Monitors, Servers" },
+  { name: "HP", focus: "Desktops, Laptops, Printers, Monitors" },
+  { name: "HPE", focus: "Enterprise Servers, Storage, Networking" },
+  { name: "Lenovo", focus: "ThinkPad, ThinkCentre, Servers, Monitors" },
+  { name: "Apple", focus: "MacBook, iMac, Mac Studio, Displays" },
+  { name: "Asus", focus: "Desktops, Laptops, Monitors, Networking" },
+  { name: "Acer", focus: "Laptops, Desktops, Monitors, Projectors" },
+  { name: "Microsoft", focus: "Surface Devices, Accessories" },
+  { name: "MSI", focus: "Workstations, Laptops, Monitors" },
+  { name: "Samsung", focus: "Monitors, SSDs, Displays, Tablets" },
+  { name: "LG", focus: "IPS Monitors, Signage, Displays" },
+  { name: "Cisco", focus: "Routers, Switches, Firewalls, Wireless" },
+  { name: "TP-Link", focus: "Switches, Routers, Access Points" },
+  { name: "D-Link", focus: "Switches, Routers, Network Equipment" },
+  { name: "Ubiquiti", focus: "UniFi Access Points, Switches, Gateways" },
+  { name: "MikroTik", focus: "Routers, Switches, Wireless Systems" },
+  { name: "Juniper Networks", focus: "Enterprise Routers, Switches, Security" },
+  { name: "Fortinet", focus: "FortiGate Firewalls, Switches, APs" },
+  { name: "Aruba Networks", focus: "Campus Switches, Wireless Access Points" },
+  { name: "Netgear", focus: "Business Switches, Routers, NAS" },
+  { name: "Huawei", focus: "Enterprise Networking, Servers, Storage" },
+  { name: "Canon", focus: "Printers, Scanners, Photocopiers" },
+  { name: "Epson", focus: "Printers, Projectors, Scanners" },
+  { name: "Brother", focus: "Laser Printers, Scanners, Multifunction" },
+  { name: "Ricoh", focus: "Photocopiers, Multifunction Printers" },
+  { name: "Xerox", focus: "Photocopiers, Enterprise Printers" },
+  { name: "Kyocera", focus: "Printers, Document Copiers" },
+  { name: "Konica Minolta", focus: "Multifunction Copiers, Production Print" },
+  { name: "Fujitsu", focus: "Document Scanners, Servers, Workstations" },
+  { name: "APC", focus: "UPS Systems, Power Distribution, Racks" },
+  { name: "Eaton", focus: "UPS, Surge Protection, Power Management" },
+  { name: "Vertiv", focus: "Data Center UPS, Thermal, Racks" },
+  { name: "CyberPower", focus: "UPS Backup, Power Strips" },
+  { name: "Walton", focus: "UPS, Desktops, Laptops, Displays" },
+  { name: "BenQ", focus: "Projectors, Business Monitors, Displays" },
+  { name: "ViewSonic", focus: "Projectors, Monitors, Interactive Displays" },
+  { name: "Sony", focus: "Projectors, Professional Displays, Cameras" },
+  { name: "Panasonic", focus: "Projectors, Toughbooks, IP Telephony" },
+  { name: "Logitech", focus: "Keyboards, Mice, Webcams, Conferencing" },
+  { name: "Seagate", focus: "External Drives, Enterprise Storage" },
+  { name: "Western Digital", focus: "Hard Drives, SSDs, Backup Storage" },
+  { name: "Synology", focus: "NAS Storage, Backup Appliances" },
+  { name: "QNAP", focus: "NAS Storage, Network Storage Systems" },
+  { name: "Kingston", focus: "Memory, SSDs, Flash Storage" },
+  { name: "SanDisk", focus: "External SSDs, Flash Storage" },
+  { name: "Intel", focus: "NUC Mini PCs, Processors, Network Cards" },
+  { name: "Supermicro", focus: "Rack Servers, Storage Systems" },
+  { name: "Rittal", focus: "Server Racks, Enclosures, Cooling" },
+  { name: "Hikvision", focus: "Security Cameras, NVRs, Access Control" },
+  { name: "Dahua", focus: "Surveillance, NVRs, Security Systems" },
+  { name: "Gigabyte", focus: "Workstations, Servers, Monitors" },
+  { name: "Philips", focus: "Monitors, Commercial Displays" },
+  { name: "AOC", focus: "Office Monitors, Displays" },
+];
+
+export function mergeManufacturerOptions(existingNames: (string | null | undefined)[] = []): KnownManufacturer[] {
+  const seen = new Map<string, KnownManufacturer>();
+  for (const item of WELL_KNOWN_MANUFACTURERS) {
+    seen.set(item.name.toLowerCase(), item);
+  }
+  for (const raw of existingNames) {
+    const trimmed = raw?.trim();
+    if (!trimmed) continue;
+    const key = trimmed.toLowerCase();
+    if (!seen.has(key)) {
+      seen.set(key, { name: trimmed, focus: "Custom" });
+    }
+  }
+  return Array.from(seen.values());
+}
+
 export const DEFAULT_SERVICE_CATEGORIES = [
   { name: "Computer / CPU Problem", code: "COMPUTER", priority: "NORMAL" },
   { name: "Printer Problem", code: "PRINTER", priority: "NORMAL" },

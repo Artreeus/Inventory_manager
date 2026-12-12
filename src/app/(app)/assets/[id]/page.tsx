@@ -25,6 +25,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Avatar } from "@/components/ui/avatar";
 import { AssetConditionBadge, AssetStatusBadge, PriorityBadge, TicketStatusBadge, TransferStatusBadge } from "@/components/domain/badges";
 import { AssetActionPanel } from "@/components/assets/asset-actions";
+import { AssetPhotoCard } from "@/components/assets/asset-photo-card";
 import { FileUploadList } from "@/components/forms/file-upload-card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -330,6 +331,16 @@ export default async function AssetDetailPage({ params }: { params: Promise<{ id
         </div>
 
         <div className="space-y-4">
+          <AssetPhotoCard
+            assetId={asset.id}
+            assetName={asset.name}
+            categoryCode={asset.category.code}
+            categoryName={asset.category.name}
+            manufacturer={asset.manufacturer}
+            initialImageUrl={asset.imageUrl}
+            canUpdate={permissions.update}
+          />
+
           <Card>
             <CardHeader>
               <CardTitle>{t("currentAssignment")}</CardTitle>
