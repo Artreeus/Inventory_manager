@@ -26,12 +26,12 @@ type DemoAccount = { email: string; role: string };
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const ROLE_DOT: Record<string, string> = {
-  SUPER_ADMIN: "bg-violet-500",
-  ICT_ADMIN: "bg-indigo-500",
-  TECHNICIAN: "bg-cyan-500",
-  WING_ADMIN: "bg-amber-500",
-  EMPLOYEE: "bg-emerald-500",
-  MANAGEMENT: "bg-rose-500",
+  SUPER_ADMIN: "bg-[#b6c8ff]",
+  ICT_ADMIN: "bg-[#88eddd]",
+  TECHNICIAN: "bg-[#9af5d9]",
+  WING_ADMIN: "bg-[#c5bbff]",
+  EMPLOYEE: "bg-[#7dd3fc]",
+  MANAGEMENT: "bg-[#a7f2d8]",
 };
 
 export function LoginForm({
@@ -57,23 +57,23 @@ export function LoginForm({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18, scale: 0.985 }}
+      initial={{ opacity: 0, y: 16, scale: 0.99 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.5, ease: EASE_OUT }}
-      className="relative w-full max-w-[440px]"
+      transition={{ duration: 0.48, ease: EASE_OUT }}
+      className="relative w-full max-w-[430px]"
     >
-      {/* Soft floating 3D aura behind card */}
+      {/* Subtle brand-matched periwinkle & mint ambient halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-3 rounded-[26px] bg-gradient-to-tr from-primary/20 via-cyan-400/10 to-violet-500/20 opacity-80 blur-2xl dark:opacity-65"
+        className="pointer-events-none absolute -inset-3 rounded-[26px] bg-linear-to-tr from-[#6577ff]/18 via-transparent to-[#9af5d9]/16 opacity-80 blur-2xl dark:opacity-70"
       />
 
-      {/* Elevated glassmorphic auth card */}
-      <div className="relative overflow-hidden rounded-2xl border border-border/90 bg-surface/90 p-6 shadow-[0_24px_65px_-20px_rgba(15,23,42,0.22)] backdrop-blur-xl dark:border-white/12 dark:bg-[#0e1526]/85 dark:shadow-[0_28px_80px_-20px_rgba(2,6,23,0.9)] sm:p-8">
-        {/* Top luminous accent beam */}
+      {/* Crisp architectural glassmorphic card */}
+      <div className="relative overflow-hidden rounded-2xl border border-border/90 bg-surface/92 p-6 shadow-[0_24px_65px_-20px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:border-white/12 dark:bg-[#0d1326]/90 dark:shadow-[0_28px_80px_-20px_rgba(2,6,23,0.9)] sm:p-8">
+        {/* Top periwinkle -> mint signature hairline */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-cyan-400 opacity-90"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-linear-to-r from-[#b6c8ff]/80 via-[#c5bbff] to-[#9ee8e1]"
         />
 
         {/* Header */}
@@ -83,15 +83,19 @@ export function LoginForm({
           transition={{ duration: 0.4, delay: 0.06, ease: EASE_OUT }}
           className="mb-6"
         >
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[0.07] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary dark:border-primary/30 dark:bg-primary/15">
-            <span className="relative flex size-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
-            </span>
-            Secure Sign-In
-          </div>
-          <h1 className="text-[24px] font-semibold tracking-tight text-foreground">{t("loginTitle")}</h1>
-          <p className="mt-1.5 text-[13px] leading-5 text-muted">{t("loginSubtitle")}</p>
+          <p className="mb-2.5 inline-flex items-center gap-2 text-[11px] font-medium text-primary dark:text-[#c2cdfb]">
+            <span
+              aria-hidden="true"
+              className="size-1.5 shrink-0 rounded-full bg-emerald-500 dark:bg-[#9af5d9] dark:shadow-[0_0_12px_#80efcbb3]"
+            />
+            Secure portal access
+          </p>
+          <h1 className="text-[24px] font-semibold tracking-[-0.03em] text-foreground dark:text-[#f6f7ff]">
+            {t("loginTitle")}
+          </h1>
+          <p className="mt-1.5 text-[13px] leading-5 text-muted dark:text-[#b8c1dc]">
+            {t("loginSubtitle")}
+          </p>
         </motion.div>
 
         {/* Form */}
@@ -118,14 +122,14 @@ export function LoginForm({
           >
             <Label htmlFor="email" required>{t("email")}</Label>
             <div className="group relative">
-              <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted transition-colors group-focus-within:text-primary" />
+              <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted transition-colors group-focus-within:text-primary dark:group-focus-within:text-[#a7f2d8]" />
               <Input
                 id="email"
                 name="email"
                 type="email"
                 autoComplete="username"
                 placeholder="name@organisation.gov.bd"
-                className="h-10 rounded-lg bg-surface/80 pl-9.5 transition-all focus-visible:ring-primary/25 dark:bg-surface-muted/60"
+                className="h-10 rounded-lg bg-surface pl-9.5 transition-all dark:border-white/14 dark:bg-[#080c1a]/80 dark:focus-visible:border-[#a7f2d8]/70 dark:focus-visible:ring-[#a7f2d8]/20"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 aria-invalid={Boolean(state?.fieldErrors?.email)}
@@ -145,19 +149,22 @@ export function LoginForm({
           >
             <div className="flex items-center justify-between">
               <Label htmlFor="password" required>{t("password")}</Label>
-              <Link href="/forgot-password" className="text-[11.5px] font-medium text-primary transition-colors hover:underline">
+              <Link
+                href="/forgot-password"
+                className="text-[11.5px] font-medium text-primary transition-colors hover:underline dark:text-[#b6c8ff] dark:hover:text-[#a7f2d8]"
+              >
                 {t("forgotPassword")}
               </Link>
             </div>
             <div className="group relative">
-              <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted transition-colors group-focus-within:text-primary" />
+              <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted transition-colors group-focus-within:text-primary dark:group-focus-within:text-[#a7f2d8]" />
               <Input
                 id="password"
                 name="password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
                 placeholder="••••••••••"
-                className="h-10 rounded-lg bg-surface/80 pl-9.5 pr-10 transition-all focus-visible:ring-primary/25 dark:bg-surface-muted/60"
+                className="h-10 rounded-lg bg-surface pl-9.5 pr-10 transition-all dark:border-white/14 dark:bg-[#080c1a]/80 dark:focus-visible:border-[#a7f2d8]/70 dark:focus-visible:ring-[#a7f2d8]/20"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 aria-invalid={Boolean(state?.fieldErrors?.password)}
@@ -166,7 +173,7 @@ export function LoginForm({
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground dark:hover:bg-white/10 dark:hover:text-white"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -177,22 +184,23 @@ export function LoginForm({
             ) : null}
           </motion.div>
 
+          {/* Signature landing-page mint pill CTA (dark) / crisp primary pill (light) */}
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.24, ease: EASE_OUT }}
-            className="pt-1"
+            className="pt-1.5"
           >
             <motion.button
               type="submit"
               disabled={pending}
               whileHover={pending ? undefined : { y: -1 }}
               whileTap={pending ? undefined : { scale: 0.985 }}
-              className="group relative inline-flex h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#3450d3] via-[#4f6bff] to-[#6366f1] px-4 text-[13.5px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(79,107,255,0.7)] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60"
+              className="group relative inline-flex h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-6 text-[13.5px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(52,80,211,0.55)] transition-all hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 dark:bg-[#a7f2d8] dark:text-[#0f231f] dark:shadow-[0_0_26px_#89edc440] dark:hover:bg-[#c0f9e6] dark:focus-visible:ring-[#b5f8e2]"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full"
               />
               {pending ? <Loader2 className="size-4 animate-spin" /> : null}
               <span>{pending ? t("signingIn") : t("signIn")}</span>
@@ -201,12 +209,12 @@ export function LoginForm({
           </motion.div>
         </form>
 
-        <div className="mt-4 flex items-center justify-center gap-1.5 text-center text-[11px] leading-4 text-muted">
-          <ShieldCheck className="size-3.5 shrink-0 text-emerald-500" />
+        <div className="mt-4 flex items-center justify-center gap-1.5 text-center text-[11px] leading-4 text-muted dark:text-[#a7b3d2]">
+          <ShieldCheck className="size-3.5 shrink-0 text-emerald-500 dark:text-[#9af5d9]" />
           <span>{t("securityNote")}</span>
         </div>
 
-        {/* Interactive Demo Role Deck */}
+        {/* Brand-matched One-Click Role Switcher */}
         {demoAccounts.length > 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -215,11 +223,11 @@ export function LoginForm({
             className="mt-6 rounded-xl border border-border/80 bg-surface-muted/60 p-3.5 dark:border-white/10 dark:bg-white/[0.03]"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-muted">
-                <Sparkles className="size-3 text-primary" />
+              <p className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-muted dark:text-[#c2cdfb]">
+                <Sparkles className="size-3 text-primary dark:text-[#9af5d9]" />
                 {t("demoTitle")}
               </p>
-              <span className="rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-[9.5px] font-semibold text-primary">
+              <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[9.5px] font-semibold text-primary dark:border-[#a7f2d8]/30 dark:bg-[#a7f2d8]/12 dark:text-[#a7f2d8]">
                 One-click load
               </span>
             </div>
@@ -238,8 +246,8 @@ export function LoginForm({
                     className={cn(
                       "relative flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-[11px] transition-all",
                       selected
-                        ? "border-primary/60 bg-primary/10 text-foreground shadow-xs ring-1 ring-primary/25"
-                        : "border-border/75 bg-surface/90 text-muted hover:border-border-strong hover:bg-surface hover:text-foreground dark:border-white/8 dark:bg-white/[0.03] dark:hover:border-white/20",
+                        ? "border-primary/50 bg-primary/10 text-foreground shadow-xs ring-1 ring-primary/20 dark:border-[#a7f2d8]/55 dark:bg-[#a7f2d8]/10 dark:text-[#f6f7ff] dark:ring-[#a7f2d8]/25"
+                        : "border-border/75 bg-surface/90 text-muted hover:border-border-strong hover:bg-surface hover:text-foreground dark:border-white/8 dark:bg-white/[0.03] dark:text-[#b8c1dc] dark:hover:border-white/20 dark:hover:text-white",
                     )}
                   >
                     <span className="flex min-w-0 items-center gap-2">
@@ -247,7 +255,7 @@ export function LoginForm({
                       <span className="truncate font-medium">{tr(account.role)}</span>
                     </span>
                     {selected ? (
-                      <Check className="size-3.5 shrink-0 text-primary" />
+                      <Check className="size-3.5 shrink-0 text-primary dark:text-[#a7f2d8]" />
                     ) : (
                       <span className="shrink-0 font-mono text-[9.5px] opacity-60">Load</span>
                     )}
@@ -255,7 +263,7 @@ export function LoginForm({
                 );
               })}
             </div>
-            <p className="mt-2.5 border-t border-border/70 pt-2 text-[10px] leading-4 text-muted">
+            <p className="mt-2.5 border-t border-border/70 pt-2 text-[10px] leading-4 text-muted dark:border-white/10 dark:text-[#a7b3d2]/80">
               {t("demoHint")}
             </p>
           </motion.div>
