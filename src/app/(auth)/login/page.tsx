@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ArrowUpRight } from "lucide-react";
 import { getSessionUser } from "@/lib/auth/session";
 import { homeForRoles } from "@/lib/permissions";
 import { Brand } from "@/components/layout/brand";
@@ -33,38 +34,56 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const demoPassword = showDemoAccounts ? process.env.SEED_DEFAULT_PASSWORD || "DevPass!2026" : undefined;
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
+    <div className="grid min-h-dvh lg:grid-cols-[1.12fr_1fr]">
       <LoginShowcase description={tm("description")} />
 
-      <main className="relative flex min-h-dvh flex-col bg-surface">
-        <div className="flex items-center justify-between px-5 py-4 lg:px-8">
+      <main className="relative flex min-h-dvh flex-col overflow-hidden bg-background">
+        {/* Ambient modern backdrop matching light & dark themes */}
+        <div aria-hidden="true" className="arch-grid-light pointer-events-none absolute inset-0 opacity-75" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-28 top-12 size-96 rounded-full bg-primary/15 blur-3xl dark:bg-primary/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 bottom-10 size-80 rounded-full bg-cyan-500/12 blur-3xl dark:bg-cyan-500/15"
+        />
+
+        <div className="relative z-10 flex items-center justify-between px-5 py-4 lg:px-8">
           <div className="lg:hidden">
             <Brand href="/" />
           </div>
-          <div className="ml-auto flex items-center gap-3">
-            <Link href="/" className="text-[11px] font-medium text-muted hover:text-foreground">
-              Public portal
+          <div className="ml-auto flex items-center gap-2.5">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 rounded-full border border-border bg-surface/80 px-3 py-1 text-[11px] font-medium text-muted backdrop-blur-sm transition-colors hover:border-border-strong hover:text-foreground"
+            >
+              Public portal <ArrowUpRight className="size-3" />
             </Link>
             <ThemeToggle />
             <LocaleSwitcher />
           </div>
         </div>
 
-        <div className="flex flex-1 items-center justify-center px-5 py-8 lg:px-10">
+        <div className="relative z-10 flex flex-1 items-center justify-center px-5 py-6 lg:px-10">
           <LoginForm next={params?.next} demoAccounts={demoAccounts} demoPassword={demoPassword} />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-5 py-4 text-[10px] text-muted lg:px-8">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-border/80 bg-surface/60 px-5 py-3.5 text-[10.5px] text-muted backdrop-blur-sm lg:px-8">
           <span>ICT Asset &amp; Service Management System</span>
-          <span className="flex items-center gap-3">
-            <Link href="/docs" className="hover:text-foreground">
+          <span className="flex items-center gap-3.5">
+            <Link href="/docs" className="transition-colors hover:text-foreground">
               Documentation
             </Link>
-            <Link href="/docs#security" className="hover:text-foreground">
+            <Link href="/docs#security" className="transition-colors hover:text-foreground">
               Security
             </Link>
-            <span className="inline-flex items-center gap-1">
-              <span className="size-1.5 rounded-full bg-emerald-500" /> Operational
+            <span className="inline-flex items-center gap-1.5 font-medium text-foreground/80">
+              <span className="relative flex size-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+              </span>
+              Operational
             </span>
           </span>
         </div>

@@ -1,0 +1,369 @@
+.stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --spot-x: 50%;
+  --spot-y: 45%;
+  position: relative;
+  perspective: 1150px;
+  transform-style: preserve-3d;
+}
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    480px circle at var(--spot-x) var(--spot-y),
+    rgba(99, 130, 255, 0.22),
+    rgba(56, 189, 248, 0.08) 42%,
+    transparent 72%
+  );
+  transition: opacity 260ms ease;
+}
+
+.floorGrid {
+  position: absolute;
+  inset: auto -25% -18% -25%;
+  height: 58%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(129, 140, 248, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.16) 1px, transparent 1px);
+  background-size: 46px 46px;
+  transform: perspective(640px) rotateX(66deg);
+  transform-origin: center top;
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 25%, #000 18%, transparent 78%);
+  animation: gridScroll 16s linear infinite;
+}
+
+.sceneWrap {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.camera {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coreGlow {
+  position: absolute;
+  width: 196px;
+  height: 196px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(99, 130, 255, 0.52) 0%, rgba(34, 211, 238, 0.22) 45%, transparent 72%);
+  filter: blur(22px);
+  animation: corePulse 5.5s ease-in-out infinite;
+}
+
+.cubeFloat {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  transform-style: preserve-3d;
+  animation: floatBob 5.8s ease-in-out infinite;
+}
+
+.cube {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  transform-style: preserve-3d;
+  animation: spin3d 18s linear infinite;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(165, 180, 252, 0.42);
+  background: linear-gradient(145deg, rgba(79, 107, 255, 0.32), rgba(15, 23, 42, 0.72) 60%, rgba(34, 211, 238, 0.22));
+  box-shadow:
+    inset 0 0 22px rgba(129, 140, 248, 0.28),
+    0 0 24px rgba(79, 107, 255, 0.16);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: visible;
+}
+
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 10px;
+  border: 1px dashed rgba(148, 163, 184, 0.26);
+}
+
+.front { transform: translateZ(52px); }
+.back { transform: rotateY(180deg) translateZ(52px); }
+.right { transform: rotateY(90deg) translateZ(52px); }
+.left { transform: rotateY(-90deg) translateZ(52px); }
+.top { transform: rotateX(90deg) translateZ(52px); }
+.bottom { transform: rotateX(-90deg) translateZ(52px); }
+
+.innerCore {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6382ff, #22d3ee);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.9), 0 0 60px rgba(99, 130, 255, 0.65);
+  transform: rotateX(45deg) rotateY(45deg);
+  animation: innerSpin 9s linear infinite reverse;
+}
+
+.orbitPlane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.orbitA {
+  width: 244px;
+  height: 244px;
+  margin-left: -122px;
+  margin-top: -122px;
+  transform: rotateX(70deg) rotateY(-18deg);
+}
+
+.orbitB {
+  width: 214px;
+  height: 214px;
+  margin-left: -107px;
+  margin-top: -107px;
+  transform: rotateX(62deg) rotateY(46deg);
+}
+
+.orbitC {
+  width: 274px;
+  height: 274px;
+  margin-left: -137px;
+  margin-top: -137px;
+  transform: rotateX(76deg) rotateY(12deg);
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(129, 140, 248, 0.34);
+  box-shadow: 0 0 16px rgba(99, 130, 255, 0.16);
+  transform-style: preserve-3d;
+  animation: orbitSpin 12s linear infinite;
+}
+
+.ringAlt {
+  border-color: rgba(34, 211, 238, 0.32);
+  border-style: dashed;
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+
+.ringOuter {
+  border-color: rgba(167, 139, 250, 0.22);
+  animation-duration: 22s;
+}
+
+.node {
+  position: absolute;
+  top: -4.5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  box-shadow: 0 0 14px #38bdf8, 0 0 26px rgba(56, 189, 248, 0.85);
+}
+
+.nodeViolet {
+  top: auto;
+  bottom: -4.5px;
+  background: #a78bfa;
+  box-shadow: 0 0 14px #a78bfa, 0 0 24px rgba(167, 139, 250, 0.85);
+}
+
+.nodeEmerald {
+  top: 50%;
+  left: -4.5px;
+  margin-top: -4.5px;
+  margin-left: 0;
+  background: #34d399;
+  box-shadow: 0 0 14px #34d399, 0 0 24px rgba(52, 211, 153, 0.85);
+}
+
+.hudCard {
+  position: absolute;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: linear-gradient(150deg, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.56));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 38px -12px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform-style: preserve-3d;
+}
+
+.hudTopLeft {
+  left: 0;
+  top: 14px;
+  transform: translateZ(56px);
+  animation: hudFloatA 6.4s ease-in-out infinite;
+}
+
+.hudTopRight {
+  right: 0;
+  top: 26px;
+  transform: translateZ(72px);
+  animation: hudFloatB 7.2s ease-in-out infinite;
+}
+
+.hudBottomRight {
+  right: 6px;
+  bottom: 8px;
+  transform: translateZ(64px);
+  animation: hudFloatA 6.8s ease-in-out infinite reverse;
+}
+
+.hudBottomLeft {
+  left: 8px;
+  bottom: 18px;
+  transform: translateZ(48px);
+  animation: hudFloatB 7.6s ease-in-out infinite reverse;
+}
+
+.shimmerBorder {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmerBorder::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(110deg, transparent 28%, rgba(129, 140, 248, 0.45) 50%, transparent 72%);
+  transform: translateX(-120%);
+  animation: sheenSweep 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes spin3d {
+  0% {
+    transform: rotateX(-24deg) rotateY(0deg) rotateZ(8deg);
+  }
+  50% {
+    transform: rotateX(22deg) rotateY(180deg) rotateZ(-8deg);
+  }
+  100% {
+    transform: rotateX(-24deg) rotateY(360deg) rotateZ(8deg);
+  }
+}
+
+@keyframes innerSpin {
+  from {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotateZ(0deg);
+  }
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes hudFloatA {
+  0%, 100% {
+    transform: translate3d(0, -4px, 56px);
+  }
+  50% {
+    transform: translate3d(0, 6px, 68px);
+  }
+}
+
+@keyframes hudFloatB {
+  0%, 100% {
+    transform: translate3d(0, 5px, 64px);
+  }
+  50% {
+    transform: translate3d(0, -6px, 76px);
+  }
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes gridScroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 46px;
+  }
+}
+
+@keyframes sheenSweep {
+  0%, 72% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floorGrid,
+  .coreGlow,
+  .cubeFloat,
+  .cube,
+  .innerCore,
+  .ring,
+  .hudTopLeft,
+  .hudTopRight,
+  .hudBottomRight,
+  .hudBottomLeft,
+  .shimmerBorder::before {
+    animation: none !important;
+  }
+}
