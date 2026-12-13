@@ -352,7 +352,7 @@ export async function updateOrganisationSettingsAction(
 }
 
 export async function updateSlaPolicyAction(_prev: ActionState | undefined, formData: FormData): Promise<ActionState> {
-  const actor = await requirePermissionOrThrow(PERMISSIONS.SETTINGS_MANAGE);
+  const actor = await requirePermissionOrThrow([PERMISSIONS.SLA_MANAGE, PERMISSIONS.SETTINGS_MANAGE]);
   const parsed = slaSchema.safeParse(formToObject(formData));
   if (!parsed.success) return validationError(parsed.error);
   const input = parsed.data;
@@ -392,7 +392,7 @@ export async function updateSlaPolicyAction(_prev: ActionState | undefined, form
 }
 
 export async function addHolidayAction(_prev: ActionState | undefined, formData: FormData): Promise<ActionState> {
-  const actor = await requirePermissionOrThrow(PERMISSIONS.SETTINGS_MANAGE);
+  const actor = await requirePermissionOrThrow([PERMISSIONS.SLA_MANAGE, PERMISSIONS.SETTINGS_MANAGE]);
   const parsed = holidaySchema.safeParse(formToObject(formData));
   if (!parsed.success) return validationError(parsed.error);
   const org = await prisma.organisation.findFirst();
@@ -425,7 +425,7 @@ export async function addHolidayAction(_prev: ActionState | undefined, formData:
 }
 
 export async function deleteHolidayAction(_prev: ActionState | undefined, formData: FormData): Promise<ActionState> {
-  const actor = await requirePermissionOrThrow(PERMISSIONS.SETTINGS_MANAGE);
+  const actor = await requirePermissionOrThrow([PERMISSIONS.SLA_MANAGE, PERMISSIONS.SETTINGS_MANAGE]);
   const id = String(formData.get("id") ?? "");
   if (!id) return failure("Missing holiday ID.");
   const holiday = await prisma.holiday.findUnique({ where: { id } });

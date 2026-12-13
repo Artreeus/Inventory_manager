@@ -360,9 +360,8 @@ export async function resolveTicketAction(_prev: ActionState | undefined, formDa
 
 export async function closeTicketAction(_prev: ActionState | undefined, formData: FormData): Promise<ActionState> {
   const user = await requirePermissionOrThrow(PERMISSIONS.TICKET_CLOSE);
-  const parsed = ticketStatusSchema.safeParse(formToObject(formData));
-  if (!parsed.success) return validationError(parsed.error);
-  return performTransition(user, String(formData.get("ticketId") ?? ""), "CLOSED", { note: parsed.data.note });
+  const note = String(formData.get("note") ?? "").trim().slice(0, 2000) || undefined;
+  return performTransition(user, String(formData.get("ticketId") ?? ""), "CLOSED", { note });
 }
 
 export async function cancelTicketAction(_prev: ActionState | undefined, formData: FormData): Promise<ActionState> {

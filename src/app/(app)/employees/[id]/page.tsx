@@ -33,6 +33,8 @@ export default async function EmployeeDetailPage({ params }: { params: Promise<{
   if (!employee) notFound();
 
   const canManage = hasPermission(user.permissions, PERMISSIONS.EMPLOYEE_MANAGE);
+  const canAssignAdminRoles = hasPermission(user.permissions, [PERMISSIONS.USER_MANAGE, PERMISSIONS.ROLE_MANAGE]);
+  const targetIsSuperAdmin = employee.user.roles.some((r) => r.role.key === "SUPER_ADMIN");
   const lookups = canManage
     ? await Promise.all([
         prisma.wing.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true } }),
@@ -72,12 +74,15 @@ export default async function EmployeeDetailPage({ params }: { params: Promise<{
         actions={
           canManage && lookups ? (
             <div className="flex flex-wrap items-center gap-2">
-              <EmployeeFormDialog
-                employee={employee}
-                wings={lookups[0]}
-                departments={lookups[1]}
-                rooms={lookups[2]}
-              />
+              {canAssignAdminRoles || !targetIsSuperAdmin ? (
+                <EmployeeFormDialog
+                  employee={employee}
+                  wings={lookups[0]}
+                  departments={lookups[1]}
+                  rooms={lookups[2]}
+                  canAssignAdminRoles={canAssignAdminRoles}
+                />
+              ) : null}
               <EmployeeTransferDialog
                 employee={employee}
                 wings={lookups[0]}

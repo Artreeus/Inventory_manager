@@ -52,7 +52,7 @@ export default async function ReportsHubPage() {
 
   const data = await getDashboardData(user);
   const m = data.metrics;
-  const canAsset = hasPermission(user.permissions, [PERMISSIONS.REPORT_ASSET, PERMISSIONS.ASSET_READ]);
+  const canAsset = hasPermission(user.permissions, [PERMISSIONS.REPORT_ASSET, PERMISSIONS.REPORT_WING]);
   const canService = hasPermission(user.permissions, [PERMISSIONS.REPORT_SERVICE, PERMISSIONS.REPORT_WING]);
 
   return (

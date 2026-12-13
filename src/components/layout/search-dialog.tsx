@@ -25,6 +25,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar } from "@/components/ui/avatar";
 import { AssetImage } from "@/components/assets/asset-image";
 import { AssetStatusBadge, TicketStatusBadge } from "@/components/domain/badges";
+import { hasPermission, PERMISSIONS, type PermissionKey } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 
 type SearchResult = {
@@ -67,17 +68,18 @@ type QuickAction = {
   href: string;
   icon: typeof Boxes;
   tone: string;
+  permissions?: PermissionKey[];
 };
 
 const QUICK_ACTIONS: QuickAction[] = [
-  { id: "dashboard", labelKey: "dashboard", keywords: "home overview metrics kpi", href: "/dashboard", icon: LayoutDashboard, tone: "bg-primary/10 text-primary border-primary/20" },
-  { id: "assets", labelKey: "assets", keywords: "inventory hardware equipment laptop desktop", href: "/assets", icon: Boxes, tone: "bg-indigo-500/10 text-indigo-600 border-indigo-500/20 dark:text-indigo-300" },
-  { id: "assets-cards", labelKey: "assetCards", keywords: "card view gallery images photos grid", href: "/assets?view=cards", icon: LayoutGrid, tone: "bg-sky-500/10 text-sky-600 border-sky-500/20 dark:text-sky-300" },
-  { id: "assets-new", labelKey: "registerAsset", keywords: "add create register new asset hardware", href: "/assets/new", icon: PlusCircle, tone: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-300" },
-  { id: "tickets", labelKey: "allTickets", keywords: "service desk requests helpdesk issues", href: "/tickets", icon: TicketCheck, tone: "bg-amber-500/10 text-amber-700 border-amber-500/20 dark:text-amber-300" },
-  { id: "tickets-new", labelKey: "newRequest", keywords: "create submit report ticket problem", href: "/tickets/new", icon: Sparkles, tone: "bg-rose-500/10 text-rose-600 border-rose-500/20 dark:text-rose-300" },
-  { id: "employees", labelKey: "employees", keywords: "staff directory people users", href: "/employees", icon: Users, tone: "bg-teal-500/10 text-teal-600 border-teal-500/20 dark:text-teal-300" },
-  { id: "reports", labelKey: "reports", keywords: "export csv analytics audit summary", href: "/reports", icon: FileBarChart, tone: "bg-violet-500/10 text-violet-600 border-violet-500/20 dark:text-violet-300" },
+  { id: "dashboard", labelKey: "dashboard", keywords: "home overview metrics kpi", href: "/dashboard", icon: LayoutDashboard, tone: "bg-primary/10 text-primary border-primary/20", permissions: [PERMISSIONS.DASHBOARD_VIEW] },
+  { id: "assets", labelKey: "assets", keywords: "inventory hardware equipment laptop desktop", href: "/assets", icon: Boxes, tone: "bg-indigo-500/10 text-indigo-600 border-indigo-500/20 dark:text-indigo-300", permissions: [PERMISSIONS.ASSET_READ, PERMISSIONS.ASSET_READ_WING, PERMISSIONS.ASSET_READ_OWN] },
+  { id: "assets-cards", labelKey: "assetCards", keywords: "card view gallery images photos grid", href: "/assets?view=cards", icon: LayoutGrid, tone: "bg-sky-500/10 text-sky-600 border-sky-500/20 dark:text-sky-300", permissions: [PERMISSIONS.ASSET_READ, PERMISSIONS.ASSET_READ_WING, PERMISSIONS.ASSET_READ_OWN] },
+  { id: "assets-new", labelKey: "registerAsset", keywords: "add create register new asset hardware", href: "/assets/new", icon: PlusCircle, tone: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-300", permissions: [PERMISSIONS.ASSET_CREATE] },
+  { id: "tickets", labelKey: "allTickets", keywords: "service desk requests helpdesk issues", href: "/tickets", icon: TicketCheck, tone: "bg-amber-500/10 text-amber-700 border-amber-500/20 dark:text-amber-300", permissions: [PERMISSIONS.TICKET_READ_OWN, PERMISSIONS.TICKET_READ_ALL, PERMISSIONS.TICKET_READ_WING, PERMISSIONS.TICKET_READ_ASSIGNED] },
+  { id: "tickets-new", labelKey: "newRequest", keywords: "create submit report ticket problem", href: "/tickets/new", icon: Sparkles, tone: "bg-rose-500/10 text-rose-600 border-rose-500/20 dark:text-rose-300", permissions: [PERMISSIONS.TICKET_CREATE] },
+  { id: "employees", labelKey: "employees", keywords: "staff directory people users", href: "/employees", icon: Users, tone: "bg-teal-500/10 text-teal-600 border-teal-500/20 dark:text-teal-300", permissions: [PERMISSIONS.EMPLOYEE_READ_ALL, PERMISSIONS.EMPLOYEE_READ_WING, PERMISSIONS.EMPLOYEE_READ_SELF] },
+  { id: "reports", labelKey: "reports", keywords: "export csv analytics audit summary", href: "/reports", icon: FileBarChart, tone: "bg-violet-500/10 text-violet-600 border-violet-500/20 dark:text-violet-300", permissions: [PERMISSIONS.REPORT_EXPORT, PERMISSIONS.REPORT_ASSET, PERMISSIONS.REPORT_SERVICE, PERMISSIONS.REPORT_WING] },
 ];
 
 function readRecentSearches(): string[] {
@@ -122,9 +124,11 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
 export function SearchDialog({
   open,
   onOpenChange,
+  permissions = [],
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  permissions?: readonly string[];
 }) {
   const t = useTranslations("pwa");
   const tc = useTranslations("common");
@@ -215,15 +219,20 @@ export function SearchDialog({
   const trimmed = query.trim();
   const isSearching = trimmed.length >= 2;
 
+  const allowedQuickActions = useMemo(
+    () => QUICK_ACTIONS.filter((action) => !action.permissions || hasPermission(permissions, action.permissions)),
+    [permissions],
+  );
+
   const matchedQuickActions = useMemo(() => {
     const q = trimmed.toLowerCase();
-    if (!q) return QUICK_ACTIONS;
-    return QUICK_ACTIONS.filter((action) => {
+    if (!q) return allowedQuickActions;
+    return allowedQuickActions.filter((action) => {
       const label = resolveActionLabel(action.labelKey).toLowerCase();
       return label.includes(q) || action.keywords.includes(q);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trimmed]);
+  }, [trimmed, allowedQuickActions]);
 
   const counts = useMemo(
     () => ({

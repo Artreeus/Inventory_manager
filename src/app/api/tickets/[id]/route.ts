@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { requireUserOrThrow, requirePermissionOrThrow, ticketScopeWhere } from "@/lib/auth/guards";
+import { requirePermissionOrThrow, ticketScopeWhere } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/permissions";
 import { ApiError, assertSameOrigin, handleApiError, ok, parseJson } from "@/lib/api";
 import { TICKET_STATUSES } from "@/lib/constants";
@@ -37,7 +37,16 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     assertSameOrigin(request);
-    const user = await requireUserOrThrow();
+    const user = await requirePermissionOrThrow([
+      PERMISSIONS.TICKET_UPDATE,
+      PERMISSIONS.TICKET_RESOLVE,
+      PERMISSIONS.TICKET_CLOSE,
+      PERMISSIONS.TICKET_REOPEN,
+      PERMISSIONS.TICKET_HOLD,
+      PERMISSIONS.TICKET_CANCEL,
+      PERMISSIONS.TICKET_FEEDBACK,
+      PERMISSIONS.TICKET_MANAGE,
+    ]);
     const { id } = await params;
     const input = await parseJson(request, patchTicketSchema);
     if (input.toStatus) return ok(await transitionTicket(user, id, input.toStatus, input));

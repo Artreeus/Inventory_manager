@@ -200,6 +200,7 @@ export async function updateAssetAction(_prev: ActionState | undefined, formData
           manufacturer: input.manufacturer,
           purchaseDate: toDate(input.purchaseDate),
           purchasePrice: input.purchasePrice ?? null,
+          currency: input.currency,
           warrantyStart: toDate(input.warrantyStart),
           warrantyEnd: toDate(input.warrantyEnd),
           supplier: input.supplier,
@@ -631,6 +632,9 @@ export async function recordMaintenanceAction(_prev: ActionState | undefined, fo
 
   const asset = await prisma.asset.findFirst({ where: { AND: [{ id: assetId }, assetScopeWhere(user)] } });
   if (!asset) return failure("Asset not found or outside your access scope.");
+  if (["DISPOSED", "RETIRED"].includes(asset.status)) {
+    return failure("Maintenance cannot be recorded for retired or disposed assets.");
+  }
 
   try {
     await prisma.$transaction(async (tx) => {
@@ -652,7 +656,14 @@ export async function recordMaintenanceAction(_prev: ActionState | undefined, fo
           createdById: user.id,
         },
       });
-      const nextStatus = input.status === "OPEN" ? "UNDER_MAINTENANCE" : asset.currentAssigneeId ? "ASSIGNED" : "AVAILABLE";
+      const nextStatus =
+        input.status === "OPEN"
+          ? "UNDER_MAINTENANCE"
+          : input.status === "CANCELLED" && asset.status !== "UNDER_MAINTENANCE"
+            ? asset.status
+            : asset.currentAssigneeId
+              ? "ASSIGNED"
+              : "AVAILABLE";
       await tx.asset.update({ where: { id: assetId }, data: { status: nextStatus, updatedById: user.id } });
       await tx.auditLog.create({
         data: {

@@ -37,6 +37,7 @@ export type AssetFormDefaults = {
   manufacturer?: string;
   purchaseDate?: string;
   purchasePrice?: string;
+  currency?: string;
   warrantyStart?: string;
   warrantyEnd?: string;
   supplier?: string;
@@ -309,7 +310,7 @@ export function AssetForm({
                   </Select>
                 </div>
               </div>
-              {canAssign ? (
+              {mode === "create" && canAssign ? (
                 <div>
                   <Label>{t("assignedEmployee")}</Label>
                   <Combobox
@@ -426,7 +427,7 @@ export function AssetForm({
                 </div>
                 <div>
                   <Label htmlFor="currency">{t("currency")}</Label>
-                  <Input id="currency" name="currency" defaultValue="BDT" maxLength={3} />
+                  <Input id="currency" name="currency" defaultValue={defaults?.currency ?? "BDT"} maxLength={3} />
                 </div>
               </div>
               <div>

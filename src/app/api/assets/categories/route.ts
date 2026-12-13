@@ -1,8 +1,13 @@
+import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requirePermissionOrThrow, requireUserOrThrow } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/permissions";
 import { assertSameOrigin, created, handleApiError, ok, parseJson } from "@/lib/api";
 import { assetCategorySchema } from "@/lib/validation";
+
+const apiAssetCategorySchema = assetCategorySchema.extend({
+  isActive: z.boolean().default(true),
+});
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +28,7 @@ export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
     const user = await requirePermissionOrThrow(PERMISSIONS.CATEGORY_MANAGE);
-    const input = await parseJson(request, assetCategorySchema);
+    const input = await parseJson(request, apiAssetCategorySchema);
     const category = await prisma.$transaction(async (tx) => {
       const record = await tx.assetCategory.create({
         data: {

@@ -72,6 +72,12 @@ export default async function TicketDetailPage({
     cancel: hasPermission(user.permissions, PERMISSIONS.TICKET_CANCEL),
     feedback: hasPermission(user.permissions, PERMISSIONS.TICKET_FEEDBACK),
     priorityChange: hasPermission(user.permissions, PERMISSIONS.TICKET_PRIORITY_CHANGE),
+    commentPublic: hasPermission(user.permissions, PERMISSIONS.TICKET_COMMENT_PUBLIC),
+    uploadAttachment: hasPermission(user.permissions, [
+      PERMISSIONS.TICKET_COMMENT_PUBLIC,
+      PERMISSIONS.TICKET_UPDATE,
+      PERMISSIONS.TICKET_CREATE,
+    ]),
     internalComment: canSeeInternalNotes(user),
   };
 
@@ -215,7 +221,7 @@ export default async function TicketDetailPage({
                 </ol>
               )}
 
-              {ticket.status !== "CANCELLED" ? (
+              {permissions.commentPublic && ticket.status !== "CANCELLED" ? (
                 <>
                   <Separator />
                   <CommentComposer ticketId={ticket.id} canInternal={permissions.internalComment} />
@@ -360,7 +366,7 @@ export default async function TicketDetailPage({
               <FileUploadList
                 uploadUrl={`/api/tickets/${ticket.id}/attachments`}
                 downloadKind="ticket-attachment"
-                canUpload={!["CLOSED", "CANCELLED", "REJECTED"].includes(ticket.status)}
+                canUpload={permissions.uploadAttachment && !["CLOSED", "CANCELLED", "REJECTED"].includes(ticket.status)}
                 emptyLabel={tc("noResults")}
                 files={ticket.attachments.map((att) => ({
                   id: att.id,

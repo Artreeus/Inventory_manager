@@ -243,7 +243,11 @@ export async function getAssetLookups(wingId?: string | null) {
     prisma.assetCategory.findMany({ where: { isActive: true }, orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }),
     prisma.wing.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" } }),
     prisma.department.findMany({ where: { isActive: true, ...(wingId ? { wingId } : {}) }, orderBy: { name: "asc" } }),
-    prisma.room.findMany({ where: { isActive: true }, orderBy: { number: "asc" } }),
+    prisma.room.findMany({
+      where: { isActive: true },
+      orderBy: { number: "asc" },
+      include: { department: { select: { name: true } } },
+    }),
     prisma.employeeProfile.findMany({
       where: { isActive: true, ...(wingId ? { wingId } : {}) },
       orderBy: { employeeCode: "asc" },

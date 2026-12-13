@@ -39,6 +39,9 @@ export async function POST(request: Request) {
     const record = await prisma.$transaction(async (tx) => {
       const asset = await tx.asset.findFirst({ where: { AND: [{ id: input.assetId }, assetScopeWhere(user)] } });
       if (!asset) throw new ApiError(404, "NOT_FOUND", "Asset not found.");
+      if (["DISPOSED", "RETIRED"].includes(asset.status)) {
+        throw new ApiError(422, "ASSET_NOT_MAINTAINABLE", "Maintenance cannot be recorded for retired or disposed assets.");
+      }
       const createdRecord = await tx.assetMaintenance.create({
         data: {
           assetId: input.assetId,
@@ -57,6 +60,15 @@ export async function POST(request: Request) {
           createdById: user.id,
         },
       });
+      const nextStatus =
+        input.status === "OPEN"
+          ? "UNDER_MAINTENANCE"
+          : input.status === "CANCELLED" && asset.status !== "UNDER_MAINTENANCE"
+            ? asset.status
+            : asset.currentAssigneeId
+              ? "ASSIGNED"
+              : "AVAILABLE";
+      await tx.asset.update({ where: { id: input.assetId }, data: { status: nextStatus, updatedById: user.id } });
       await tx.auditLog.create({
         data: {
           actorId: user.id,

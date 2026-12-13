@@ -259,7 +259,7 @@ async function seedSettings(organisationId: string, superAdminId: string) {
     { key: "asset_prefix", value: { prefix: "ICT" }, description: "Prefix for generated asset tags" },
     { key: "ticket_prefix", value: { prefix: "ICT-REQ" }, description: "Prefix for generated ticket numbers" },
     { key: "auto_close_days", value: { days: 7 }, description: "Days after resolution before automatic closure" },
-    { key: "max_upload_mb", value: { mb: 10 }, description: "Maximum attachment size in megabytes" },
+    { key: "upload_limits", value: { maxUploadMb: 10 }, description: "Maximum attachment size in megabytes" },
     { key: "smtp_enabled", value: { enabled: false }, description: "Whether email delivery is enabled" },
   ];
   for (const setting of settings) {
@@ -858,7 +858,7 @@ async function seedNotificationsAndAudit(seed: Awaited<ReturnType<typeof seedOrg
     { email: "ict.admin@example.org", type: "TICKET_ASSIGNED", title: "Critical ticket awaiting triage", body: "A critical internet connectivity ticket was submitted in Wing 02 and requires attention.", href: "/tickets" },
     { email: "tech.rahim@example.org", type: "TICKET_ASSIGNED", title: "New assignment: printer maintenance", body: "Ticket ICT-REQ has been assigned to you. Please accept and begin diagnostics.", href: "/workspace" },
     { email: "wing1.admin@example.org", type: "WARRANTY_EXPIRING", title: "Warranty expiring within 60 days", body: "One or more assets in your wing have warranties expiring soon. Review the warranty report.", href: "/reports/assets?type=warranty" },
-    { email: "employee.w1.1@example.org", type: "TICKET_UPDATE", title: "Your request is in progress", body: "The ICT team has started working on your service request.", href: "/tickets" },
+    { email: "employee.w1.1@example.org", type: "TICKET_STATUS", title: "Your request is in progress", body: "The ICT team has started working on your service request.", href: "/tickets" },
     { email: "auditor@example.org", type: "SYSTEM", title: "Monthly operational report available", body: "Service performance and inventory analytics are available in the reports workspace.", href: "/reports" },
   ];
 

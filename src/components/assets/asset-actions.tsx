@@ -180,8 +180,9 @@ export function AssetActionPanel({
   const t = useTranslations("assets");
   const tc = useTranslations("common");
   const tcond = useTranslations("status.condition");
-  const transitions = ASSET_STATUS_TRANSITIONS[status as AssetStatusValue] ?? [];
-  const terminal = status === "DISPOSED";
+  const transitions = (ASSET_STATUS_TRANSITIONS[status as AssetStatusValue] ?? []).filter((s) => s !== "DISPOSED");
+  const canAssignStatus = !["UNDER_MAINTENANCE", "RETIRED", "DISPOSED"].includes(status);
+  const canMaintainStatus = !["RETIRED", "DISPOSED"].includes(status);
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -216,7 +217,7 @@ export function AssetActionPanel({
         </>
       ) : null}
 
-      {permissions.assign && !terminal ? (
+      {permissions.assign && canAssignStatus ? (
         <DialogAction
           action={assignAssetAction}
           assetId={assetId}
@@ -313,7 +314,7 @@ export function AssetActionPanel({
         </DialogAction>
       ) : null}
 
-      {permissions.maintenance && !terminal ? (
+      {permissions.maintenance && canMaintainStatus ? (
         <DialogAction
           action={recordMaintenanceAction}
           assetId={assetId}

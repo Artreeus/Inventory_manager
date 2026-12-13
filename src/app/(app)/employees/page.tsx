@@ -41,6 +41,7 @@ export default async function EmployeesPage({
 
   const data = await listEmployees(user, { q, wingId, departmentId, status, page });
   const canManage = hasPermission(user.permissions, PERMISSIONS.EMPLOYEE_MANAGE);
+  const canAssignAdminRoles = hasPermission(user.permissions, [PERMISSIONS.USER_MANAGE, PERMISSIONS.ROLE_MANAGE]);
 
   return (
     <div className="space-y-4">
@@ -54,6 +55,7 @@ export default async function EmployeesPage({
               wings={data.lookups.wings}
               departments={data.lookups.departments}
               rooms={data.lookups.rooms}
+              canAssignAdminRoles={canAssignAdminRoles}
             />
           ) : undefined
         }

@@ -36,7 +36,7 @@ export default async function AssetReportsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const user = await requirePermission([PERMISSIONS.REPORT_ASSET, PERMISSIONS.ASSET_READ], "/reports/assets");
+  const user = await requirePermission([PERMISSIONS.REPORT_ASSET, PERMISSIONS.REPORT_WING], "/reports/assets");
   const params = await searchParams;
   const type = typeof params.type === "string" && ASSET_REPORT_TYPES.includes(params.type as never) ? params.type : "register";
   const wingId = typeof params.wingId === "string" ? params.wingId : undefined;

@@ -72,13 +72,17 @@ function useFormAction(action: Action, onSuccess?: () => void) {
 
   function formAction(formData: FormData) {
     startTransition(async () => {
-      const next = await action(undefined, formData);
-      setState(next);
-      if (next.ok) {
-        toast.success(next.message ?? "Done.");
-        onSuccess?.();
-      } else if (!next.fieldErrors) {
-        toast.error(next.message ?? "Something went wrong.");
+      try {
+        const next = await action(undefined, formData);
+        setState(next);
+        if (next.ok) {
+          toast.success(next.message ?? "Done.");
+          onSuccess?.();
+        } else {
+          toast.error(next.message ?? "Something went wrong.");
+        }
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : "Something went wrong.");
       }
     });
   }
@@ -463,7 +467,7 @@ export function CommentComposer({ ticketId, canInternal }: { ticketId: string; c
       />
       <div className="flex items-center justify-between">
         <p className="text-[11px] text-muted">
-          {visibility === "INTERNAL" ? t("internalNotesHidden") : t("internalOnly")}
+          {visibility === "INTERNAL" ? t("internalNotesHidden") : t("publicComment")}
         </p>
         <Button type="submit" size="sm" variant="primary" disabled={pending}>
           {pending ? <Loader2 className="size-3.5 animate-spin" /> : <MessageSquare className="size-3.5" />}

@@ -127,7 +127,7 @@ export default async function AssetDetailPage({ params }: { params: Promise<{ id
                   id: room.id,
                   name: room.name,
                   number: room.number,
-                  department: { name: "—" },
+                  department: { name: room.department?.name ?? "—" },
                 })) ?? []
               }
               pendingAssignmentId={permissions.acknowledge ? pendingAssignment?.id ?? null : null}

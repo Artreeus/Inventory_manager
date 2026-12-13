@@ -37,6 +37,7 @@ export default async function EditAssetPage({ params }: { params: Promise<{ id: 
           manufacturer: asset.manufacturer ?? undefined,
           purchaseDate: dateInput(asset.purchaseDate),
           purchasePrice: asset.purchasePrice ? String(asset.purchasePrice) : undefined,
+          currency: asset.currency,
           warrantyStart: dateInput(asset.warrantyStart),
           warrantyEnd: dateInput(asset.warrantyEnd),
           supplier: asset.supplier ?? undefined,
@@ -52,9 +53,15 @@ export default async function EditAssetPage({ params }: { params: Promise<{ id: 
           specifications:
             typeof asset.specifications === "string"
               ? asset.specifications
-              : asset.specifications
-                ? JSON.stringify(asset.specifications, null, 2)
-                : undefined,
+              : asset.specifications &&
+                  typeof asset.specifications === "object" &&
+                  !Array.isArray(asset.specifications) &&
+                  typeof (asset.specifications as Record<string, unknown>).summary === "string" &&
+                  Object.keys(asset.specifications as Record<string, unknown>).length === 1
+                ? String((asset.specifications as Record<string, unknown>).summary)
+                : asset.specifications
+                  ? JSON.stringify(asset.specifications, null, 2)
+                  : undefined,
           description: asset.description ?? undefined,
           imageUrl: asset.imageUrl ?? undefined,
         }}

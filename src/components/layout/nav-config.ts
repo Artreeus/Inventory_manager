@@ -48,7 +48,7 @@ export const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
-    key: "assets",
+    key: "assetManagement",
     items: [
       { href: "/assets", key: "assets", icon: Boxes, permissions: [PERMISSIONS.ASSET_READ, PERMISSIONS.ASSET_READ_WING, PERMISSIONS.ASSET_READ_OWN] },
       { href: "/assets/transfers", key: "transfers", icon: ArrowLeftRight, permissions: [PERMISSIONS.ASSET_TRANSFER_REQUEST, PERMISSIONS.ASSET_TRANSFER_APPROVE] },
@@ -68,9 +68,9 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     key: "insights",
     items: [
-      { href: "/reports/assets", key: "assetReports", icon: ChartNoAxesCombined, permissions: [PERMISSIONS.REPORT_ASSET, PERMISSIONS.ASSET_READ] },
+      { href: "/reports/assets", key: "assetReports", icon: ChartNoAxesCombined, permissions: [PERMISSIONS.REPORT_ASSET, PERMISSIONS.REPORT_WING] },
       { href: "/reports/service", key: "serviceReports", icon: ChartSpline, permissions: [PERMISSIONS.REPORT_SERVICE, PERMISSIONS.REPORT_WING] },
-      { href: "/reports", key: "reports", icon: FileBarChart, permissions: [PERMISSIONS.REPORT_EXPORT, PERMISSIONS.REPORT_ASSET, PERMISSIONS.REPORT_SERVICE] },
+      { href: "/reports", key: "reports", icon: FileBarChart, permissions: [PERMISSIONS.REPORT_EXPORT, PERMISSIONS.REPORT_ASSET, PERMISSIONS.REPORT_SERVICE, PERMISSIONS.REPORT_WING] },
       { href: "/audit-logs", key: "auditLogs", icon: ScrollText, permissions: [PERMISSIONS.AUDIT_READ] },
     ],
   },

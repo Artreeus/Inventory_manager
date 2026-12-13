@@ -56,6 +56,7 @@ export function EmployeeFormDialog({
   wings,
   departments,
   rooms,
+  canAssignAdminRoles = false,
 }: {
   employee?: {
     id: string;
@@ -70,6 +71,7 @@ export function EmployeeFormDialog({
   wings: WingOption[];
   departments: DeptOption[];
   rooms: RoomOption[];
+  canAssignAdminRoles?: boolean;
 }) {
   const t = useTranslations("employees");
   const tc = useTranslations("common");
@@ -202,21 +204,32 @@ export function EmployeeFormDialog({
             <div className="space-y-1.5">
               <Label required>{t("roles")}</Label>
               <div className="grid gap-2 rounded-md border border-border bg-surface-muted/50 p-3 sm:grid-cols-2">
-                {ROLE_DEFINITIONS.map((role) => (
-                  <label key={role.key} className="flex items-start gap-2 text-xs">
-                    <input
-                      type="checkbox"
-                      name="roleKeys[]"
-                      value={role.key}
-                      defaultChecked={currentRoles.includes(role.key)}
-                      className="mt-0.5 rounded border-border-strong"
-                    />
-                    <span>
-                      <span className="font-medium text-foreground">{tr(role.key)}</span>
-                      <span className="block text-[10.5px] text-muted">{role.description}</span>
-                    </span>
-                  </label>
-                ))}
+                {ROLE_DEFINITIONS.filter((role) => {
+                  const isAdminRole = role.key === "SUPER_ADMIN" || role.key === "ICT_ADMIN";
+                  return canAssignAdminRoles || !isAdminRole || currentRoles.includes(role.key);
+                }).map((role) => {
+                  const isAdminRole = role.key === "SUPER_ADMIN" || role.key === "ICT_ADMIN";
+                  const locked = !canAssignAdminRoles && isAdminRole;
+                  return (
+                    <label key={role.key} className="flex items-start gap-2 text-xs">
+                      {locked && currentRoles.includes(role.key) ? (
+                        <input type="hidden" name="roleKeys[]" value={role.key} />
+                      ) : null}
+                      <input
+                        type="checkbox"
+                        name={locked ? undefined : "roleKeys[]"}
+                        value={role.key}
+                        defaultChecked={currentRoles.includes(role.key)}
+                        disabled={locked}
+                        className="mt-0.5 rounded border-border-strong"
+                      />
+                      <span>
+                        <span className="font-medium text-foreground">{tr(role.key)}</span>
+                        <span className="block text-[10.5px] text-muted">{role.description}</span>
+                      </span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
           </DialogBody>

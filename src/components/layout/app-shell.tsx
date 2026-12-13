@@ -626,7 +626,7 @@ export function AppShell({
         </footer>
       </div>
 
-      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} permissions={user.permissions} />
     </div>
   );
 }

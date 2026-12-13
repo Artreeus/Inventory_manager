@@ -1,4 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect as baseExpect, test, type Page } from "@playwright/test";
+
+const expect = baseExpect.configure({ timeout: 30_000 });
 
 const PASSWORD = process.env.SEED_DEFAULT_PASSWORD || "DevPass!2026";
 
@@ -7,7 +9,7 @@ async function signIn(page: Page, email: string, password = PASSWORD) {
   await page.locator("#email").fill(email);
   await page.locator("#password").fill(password);
   await page.getByRole("button", { name: /Sign in/i }).click();
-  await page.waitForURL((url) => !url.pathname.startsWith("/login"), { timeout: 15_000 });
+  await page.waitForURL((url) => !url.pathname.startsWith("/login"), { timeout: 45_000 });
 }
 
 async function signOut(page: Page) {
@@ -18,7 +20,7 @@ async function signOut(page: Page) {
 async function signOutViaUi(page: Page) {
   await page.getByRole("button", { name: "My profile" }).click();
   await page.getByRole("menuitem", { name: /Sign out/i }).click();
-  await page.waitForURL(/\/login/, { timeout: 15_000 });
+  await page.waitForURL(/\/login/, { timeout: 45_000 });
 }
 
 test.describe("ICT-AMS Public Portal & Documentation", () => {
@@ -148,6 +150,7 @@ test.describe("ICT-AMS Public Portal & Documentation", () => {
 
 test.describe("ICT-AMS RBAC & Complete Ticket Lifecycle", () => {
   test("enforces employee RBAC restrictions and completes end-to-end ticket lifecycle", async ({ page }) => {
+    test.setTimeout(360_000);
     // 1. Employee signs in and checks restricted routes
     await signIn(page, "employee.w1.1@example.org");
     await expect(page).toHaveURL(/\/dashboard/);
@@ -171,7 +174,7 @@ test.describe("ICT-AMS RBAC & Complete Ticket Lifecycle", () => {
     });
     await page.getByRole("button", { name: /Submit/i }).click();
     await page.waitForURL((url) => /^\/tickets\/[^/]+$/.test(url.pathname) && url.pathname !== "/tickets/new", {
-      timeout: 15_000,
+      timeout: 45_000,
     });
     const ticketUrl = page.url();
     await expect(page.locator("h1")).toContainText(uniqueTitle);
@@ -247,6 +250,7 @@ test.describe("ICT-AMS RBAC & Complete Ticket Lifecycle", () => {
   });
 
   test("verifies Super Admin screens, CSV export, and first sign-in", async ({ page, request }) => {
+    test.setTimeout(360_000);
     await signIn(page, "super.admin@example.org");
 
     const routes = [

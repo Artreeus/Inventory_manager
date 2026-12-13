@@ -72,7 +72,7 @@ export default async function NotificationsPage({
                           {!item.readAt ? <span className="size-2 rounded-full bg-primary" /> : null}
                           <p className="text-[13px] font-medium text-foreground">{item.title}</p>
                           <Badge className="border-border bg-surface-muted text-[10px] text-muted">
-                            {t(`types.${item.type}` as never) ?? item.category}
+                            {t.has(`types.${item.type}` as never) ? t(`types.${item.type}` as never) : item.category}
                           </Badge>
                         </div>
                         <p className="mt-1 text-xs leading-5 text-muted">{item.body}</p>

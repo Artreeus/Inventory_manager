@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma, type RoleKey } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requirePermissionOrThrow } from "@/lib/auth/guards";
-import { PERMISSIONS } from "@/lib/permissions";
+import { hasPermission, PERMISSIONS } from "@/lib/permissions";
 import { hashPassword, passwordIssues } from "@/lib/auth/password";
 import { notifyUsers } from "@/lib/notifications";
 import { failure, formToObject, success, validationError, type ActionState } from "@/lib/form";
@@ -315,11 +315,18 @@ async function validatePlacement(wingId: string, departmentId: string, roomId?: 
   return null;
 }
 
+const PRIVILEGED_ROLES: readonly RoleKey[] = ["SUPER_ADMIN", "ICT_ADMIN"];
+
 export async function createEmployeeAction(_prev: ActionState | undefined, formData: FormData): Promise<ActionState> {
   const user = await requirePermissionOrThrow(PERMISSIONS.EMPLOYEE_MANAGE);
   const parsed = employeeSchema.safeParse(formToObject(formData));
   if (!parsed.success) return validationError(parsed.error);
   const input = parsed.data;
+
+  const canAssignAdminRoles = hasPermission(user.permissions, [PERMISSIONS.USER_MANAGE, PERMISSIONS.ROLE_MANAGE]);
+  if (!canAssignAdminRoles && input.roleKeys.some((role) => PRIVILEGED_ROLES.includes(role as RoleKey))) {
+    return failure("Only user administrators can assign administrator roles.");
+  }
 
   if (!input.password) return { ok: false, message: "Temporary password is required.", fieldErrors: { password: ["Temporary password is required."] } };
   const issues = passwordIssues(input.password);
@@ -398,9 +405,29 @@ export async function updateEmployeeAction(_prev: ActionState | undefined, formD
 
   const existing = await prisma.employeeProfile.findUnique({
     where: { id: employeeId },
-    include: { user: true },
+    include: { user: { include: { roles: { include: { role: { select: { key: true } } } } } } },
   });
   if (!existing) return failure("Employee not found.");
+
+  if (existing.userId === user.id && input.status !== "ACTIVE") {
+    return failure("You cannot deactivate your own account.");
+  }
+
+  const canAssignAdminRoles = hasPermission(user.permissions, [PERMISSIONS.USER_MANAGE, PERMISSIONS.ROLE_MANAGE]);
+  const existingRoleKeys = existing.user.roles.map((r) => r.role.key);
+  if (!canAssignAdminRoles) {
+    if (existingRoleKeys.includes("SUPER_ADMIN")) {
+      return failure("Only user administrators can modify Super Administrator accounts.");
+    }
+    const existingAdminRoles = new Set(existingRoleKeys.filter((r) => PRIVILEGED_ROLES.includes(r)));
+    const nextAdminRoles = new Set((input.roleKeys as RoleKey[]).filter((r) => PRIVILEGED_ROLES.includes(r)));
+    const adminRolesChanged =
+      existingAdminRoles.size !== nextAdminRoles.size ||
+      [...existingAdminRoles].some((r) => !nextAdminRoles.has(r));
+    if (adminRolesChanged) {
+      return failure("Only user administrators can assign or revoke administrator roles.");
+    }
+  }
 
   const placementError = await validatePlacement(input.wingId, input.departmentId, input.roomId);
   if (placementError) return failure(placementError);

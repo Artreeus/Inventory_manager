@@ -224,10 +224,10 @@ export async function getDashboardData(user: SessionUser) {
     technicians.map(async (technician) => {
       const [open, resolved] = await Promise.all([
         prisma.serviceTicket.count({
-          where: { assignedToId: technician.id, status: { in: OPEN_TICKET_STATUSES as TicketStatus[] } },
+          where: { AND: [ticketWhere, { assignedToId: technician.id, status: { in: OPEN_TICKET_STATUSES as TicketStatus[] } }] },
         }),
         prisma.serviceTicket.count({
-          where: { assignedToId: technician.id, resolvedAt: { gte: thirtyDaysAgo } },
+          where: { AND: [ticketWhere, { assignedToId: technician.id, resolvedAt: { gte: thirtyDaysAgo } }] },
         }),
       ]);
       return { id: technician.id, name: technician.name, open, resolved };
@@ -271,9 +271,15 @@ export async function getDashboardData(user: SessionUser) {
       maintenanceSpend: Number(maintenanceSpend._sum.cost ?? 0),
       warrantyExpiring,
       activeTechnicians: technicians.length,
-      myAssets: myAssets.length,
-      myTickets: myTickets.length,
-      myOpenTickets: myTickets.filter((t) => OPEN_TICKET_STATUSES.includes(t.status)).length,
+      myAssets: hasPermission(user.permissions, [PERMISSIONS.ASSET_READ, PERMISSIONS.ASSET_READ_WING]) ? myAssets.length : totalAssets,
+      myTickets: hasPermission(user.permissions, [PERMISSIONS.TICKET_READ_ALL, PERMISSIONS.TICKET_READ_WING, PERMISSIONS.TICKET_READ_ASSIGNED])
+        ? myTickets.length
+        : totalTickets,
+      myOpenTickets: hasPermission(user.permissions, [PERMISSIONS.TICKET_READ_ALL, PERMISSIONS.TICKET_READ_WING, PERMISSIONS.TICKET_READ_ASSIGNED])
+        ? myTickets.filter((t) => OPEN_TICKET_STATUSES.includes(t.status)).length
+        : openTickets,
+      myPendingConfirmation: ticketStatus.EMPLOYEE_CONFIRMATION ?? 0,
+      myResolvedTickets: (ticketStatus.RESOLVED ?? 0) + (ticketStatus.CLOSED ?? 0),
     },
     trend,
     byCategory,

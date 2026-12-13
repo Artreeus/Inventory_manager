@@ -112,8 +112,8 @@ export default async function DashboardPage() {
           <StaggerGroup className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <StaggerItem><MetricCard label={t("metrics.myAssets")} value={formatNumber(m.myAssets, locale)} icon={Boxes} tone="blue" href="/assets?scope=mine" /></StaggerItem>
             <StaggerItem><MetricCard label={t("metrics.myOpen")} value={formatNumber(m.myOpenTickets, locale)} icon={ClipboardList} tone="amber" href="/tickets" /></StaggerItem>
-            <StaggerItem><MetricCard label={t("metrics.myPending")} value={formatNumber(data.myTickets.filter((x) => x.status === "EMPLOYEE_CONFIRMATION").length, locale)} icon={Clock} tone="indigo" href="/tickets?status=EMPLOYEE_CONFIRMATION" /></StaggerItem>
-            <StaggerItem><MetricCard label={t("metrics.myResolved")} value={formatNumber(data.myTickets.filter((x) => ["RESOLVED", "CLOSED"].includes(x.status)).length, locale)} icon={CheckCircle2} tone="green" href="/tickets" /></StaggerItem>
+            <StaggerItem><MetricCard label={t("metrics.myPending")} value={formatNumber(m.myPendingConfirmation, locale)} icon={Clock} tone="indigo" href="/tickets?status=EMPLOYEE_CONFIRMATION" /></StaggerItem>
+            <StaggerItem><MetricCard label={t("metrics.myResolved")} value={formatNumber(m.myResolvedTickets, locale)} icon={CheckCircle2} tone="green" href="/tickets" /></StaggerItem>
           </StaggerGroup>
 
           <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">

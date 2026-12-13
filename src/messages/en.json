@@ -725,6 +725,7 @@
       "TICKET_REASSIGNED": "Ticket reassigned",
       "TICKET_PRIORITY": "Priority changed",
       "TICKET_STATUS": "Status update",
+      "TICKET_UPDATE": "Ticket update",
       "TICKET_COMMENT": "New comment",
       "TICKET_RESOLVED": "Ticket resolved",
       "TICKET_REOPENED": "Ticket reopened",

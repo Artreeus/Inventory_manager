@@ -725,6 +725,7 @@
       "TICKET_REASSIGNED": "টিকিট পুনর্বরাদ্দ",
       "TICKET_PRIORITY": "অগ্রাধিকার পরিবর্তন",
       "TICKET_STATUS": "অবস্থা হালনাগাদ",
+      "TICKET_UPDATE": "টিকিট হালনাগাদ",
       "TICKET_COMMENT": "নতুন মন্তব্য",
       "TICKET_RESOLVED": "টিকিট সমাধান",
       "TICKET_REOPENED": "টিকিট পুনরায় খোলা",

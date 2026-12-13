@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     };
 
     if (domain === "assets") {
-      if (!hasPermission(user.permissions, [PERMISSIONS.REPORT_ASSET, PERMISSIONS.ASSET_READ, PERMISSIONS.ASSET_READ_WING])) {
+      if (!hasPermission(user.permissions, [PERMISSIONS.REPORT_ASSET, PERMISSIONS.REPORT_WING])) {
         return NextResponse.json({ success: false, error: { code: "FORBIDDEN", message: "Asset report export denied." } }, { status: 403 });
       }
     } else if (!hasPermission(user.permissions, [PERMISSIONS.REPORT_SERVICE, PERMISSIONS.REPORT_WING])) {
