@@ -102,10 +102,10 @@ export function PublicHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b border-white/10 text-white transition-all duration-200",
+        "sticky top-0 z-40 border-b border-white/[0.08] text-white transition-all duration-200",
         scrolled
-          ? "bg-[#070b13]/95 shadow-[0_10px_30px_rgba(0,0,0,0.38)] backdrop-blur-lg"
-          : "bg-[#080b16]",
+          ? "bg-[#06080f]/88 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          : "bg-[#06080f]",
       )}
     >
       <div className={cn(
@@ -179,7 +179,7 @@ export function PublicHeader({
           <Button
             size="sm"
             className={cn(
-              "max-w-[132px] border-0 bg-white px-2.5 text-[11.5px] font-semibold text-[#080c14] shadow-none hover:bg-white/90 sm:max-w-none sm:px-3 sm:text-xs",
+              "max-w-[132px] rounded-full border-0 bg-white px-3 text-[11.5px] font-semibold text-[#06080f] shadow-none hover:bg-[#f1f5f9] sm:max-w-none sm:px-3.5 sm:text-xs",
               "max-[360px]:px-2",
             )}
             asChild

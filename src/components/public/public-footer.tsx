@@ -23,7 +23,7 @@ export async function PublicFooter({
   const [t, td] = await Promise.all([getTranslations("landing"), getTranslations("docs.sections")]);
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#070b13] text-white">
+    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#06080f] text-white">
       <div className="arch-grid-dark pointer-events-none absolute inset-0 opacity-45" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-[560px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(93,119,245,0.14),transparent_70%)]" />
 

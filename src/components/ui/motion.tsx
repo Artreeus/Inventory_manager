@@ -39,10 +39,10 @@ export function RevealSection({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0.92, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.32, delay, ease: EASE_OUT }}
+      transition={{ duration: 0.28, delay, ease: EASE_OUT }}
       className={className}
     >
       {children}
